@@ -299,7 +299,7 @@
   stack: ['Python', 'Django', 'HTML', 'CSS', 'Vanilla JS'],
   img: 'museum-of-almost.png',
   role: 'Concept, design direction, frontend & backend build',
-  repo: 'museumofalmost.render.com',
+  repo: 'https://museumofalmost.onrender.com/',
   problem: 'In today\'s world, uniqueness is a commodity. I wanted to build a museum that celebrated the almosts — the near-misses, the "what ifs", the historical events that could have gone differently.',
   approach: [
     'Built the frontend from raw HTML/CSS/JS, with a focus on minimalism and uniqueness.',
