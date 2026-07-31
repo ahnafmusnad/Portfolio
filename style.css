@@ -342,7 +342,7 @@
   .cur {
     position: fixed;
     inset: 0 auto auto 0;
-    z-index: 9501;
+    z-index: 9500;
     pointer-events: none;
     mix-blend-mode: difference;
   }
@@ -658,6 +658,7 @@
     place-items: center;
     padding: clamp(.8rem, 3vw, 2.5rem);
     visibility: hidden;
+    pointer-events: none;
   }
   .modal__vail {
     position: absolute;
@@ -667,6 +668,7 @@
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     transition: opacity var(--d-2);
+    pointer-events: none;
   }
   .modal__panel {
     position: relative;
@@ -682,6 +684,7 @@
     opacity: 0;
     transform: translateY(50px) scale(.97);
     transition: opacity var(--d-2) var(--e-out), transform var(--d-3) var(--e-out);
+    pointer-events: auto;
   }
   .modal.on { visibility: visible; }
   .modal.on .modal__vail { opacity: 1; }
