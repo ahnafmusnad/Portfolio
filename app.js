@@ -288,6 +288,36 @@
           'I understand every line of it because I wrote every line of it.'
         ]
       },
+
+
+
+{
+  year: '2026', client: 'Personal project', kind: 'Full-stack website',
+  title: 'The Museum of Almost — a digital museum of near-misses',
+  desc: 'A five-wing virtual museum of documented historical near-misses, with a Django backend behind a mood-first, hand-built frontend.',
+  kpis: [['Full-stack', 'Django'], ['Editorial', 'Design'], ['Interactive', 'Frontend']],
+  stack: ['Python', 'Django', 'HTML', 'CSS', 'Vanilla JS'],
+  img: 'museum-of-almost.png',
+  role: 'Concept, design direction, frontend & backend build',
+  repo: 'https://github.com/ahnafmusnad/museum-of-almost',
+  problem: 'In today\'s world, uniqueness is a commodity. I wanted to build a museum that celebrated the almosts — the near-misses, the "what ifs", the historical events that could have gone differently.',
+  approach: [
+    'Built the frontend from raw HTML/CSS/JS, with a focus on minimalism and uniqueness.',
+    'Used Django to handle exhibit storage, the "Submit an Almost" loan-card form, and newsletter signups, replacing the placeholder client-side form handlers with real models and views.',
+    'Kept the frontend\'s atmosphere intact, a cursor-following flashlight, day/night toggle, and an ambient Web Audio room tone — while moving content and form handling server-side.'
+  ],
+  outcome: [
+    'A working full-stack site: real submissions land in the database, the newsletter form actually stores addresses, and exhibits can be managed through Django admin rather than hardcoded in JS.',
+    'Learned a lot about Django\'s ORM, views, and forms, and how to integrate a backend with a custom frontend without losing the original design intent.'
+  ]
+},
+
+
+
+
+
+
+      
       {
         year: '2025', client: 'Personal project', kind: 'Terminal music player',
         title: 'A terminal music player that respects your RAM',
@@ -1693,7 +1723,7 @@
         <div class="modal__sec"><h4>Stack</h4>
           <div class="case__stack">${c.stack.map(s => `<span class="tag">${s}</span>`).join('')}</div>
         </div>
-        ${c.repo ? `<div class="modal__sec"><a class="btn" href="${c.repo}" target="_blank" rel="noopener">View repository <span class="ar">↗</span></a></div>` : ''}`;
+        ${c.repo ? `<div class="modal__sec"><a class="btn" href="${c.repo}" target="_blank" rel="noopener">View Project <span class="ar">↗</span></a></div>` : ''}`;
     }
 
     function open(i) {
