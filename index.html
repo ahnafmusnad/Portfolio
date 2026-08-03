@@ -20,9 +20,17 @@
 <!-- ══ LOADER ══ -->
 <div class="loader" id="loader" role="status" aria-live="polite">
   <div class="loader__inner">
+    <div class="loader__mark" aria-hidden="true">
+      <span class="loader__mark-ring"></span>
+      <span class="loader__mark-icon">◈</span>
+    </div>
     <div class="loader__word" id="ldrWord" aria-label="Ahnaf Abrar Musnad"></div>
+    <div class="loader__sub"><span>Student · Developer · Linux Enthusiast</span></div>
     <div class="loader__bar"><i id="ldrBar"></i></div>
-    <div class="loader__meta"><span>Compiling experience</span><span id="ldrPct">000</span></div>
+    <div class="loader__meta">
+      <span class="loader__status"><span class="dot-live"></span><span id="ldrStatus">Compiling experience...</span></span>
+      <span id="ldrPct" class="loader__pct">0%</span>
+    </div>
   </div>
   <div class="loader__curtains" id="curtains" aria-hidden="true"></div>
 </div>

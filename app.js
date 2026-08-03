@@ -380,10 +380,16 @@
     function build() {
       if (!word) return;
       word.innerHTML = '';
-      Array.from('AHNAF MUSNAD').forEach((ch, i) => {
-        const s = el('span', null, ch === ' ' ? '&nbsp;' : ch);
-        s.style.setProperty('--i', i);
-        word.appendChild(s);
+      const text = 'AHNAF ABRAR MUSNAD';
+      let globalIndex = 0;
+      text.split(' ').forEach((w) => {
+        const wSpan = el('span', 'loader__word-wrap');
+        Array.from(w).forEach((ch) => {
+          const s = el('span', 'ch', ch);
+          s.style.setProperty('--i', globalIndex++);
+          wSpan.appendChild(s);
+        });
+        word.appendChild(wSpan);
       });
       if (curt) {
         curt.innerHTML = '';
@@ -398,7 +404,7 @@
     function finish() {
       if (done) return;
       done = true;
-      if (pct) pct.textContent = '100';
+      if (pct) pct.textContent = '100%';
       if (bar) bar.style.transform = 'scaleX(1)';
       setTimeout(() => {
         body.classList.add('loaded');
@@ -409,20 +415,34 @@
 
     function run() {
       build();
-      if (REDUCE) { finish(); return; }
 
-      let p = 0, loaded = false;
-      addEventListener('load', () => { loaded = true; }, { once: true });
-      const ceiling = setTimeout(() => { loaded = true; }, 2600);
+      let p = 0;
+      let pageLoaded = doc.readyState === 'complete';
+      if (!pageLoaded) {
+        addEventListener('load', () => { pageLoaded = true; }, { once: true });
+        setTimeout(() => { pageLoaded = true; }, 2200);
+      }
 
-      const stop = Loop.add(dt => {
-        /* ease toward 92%, then let the real load event carry it home */
-        const target = loaded ? 100 : 92;
-        p += (target - p) * (1 - Math.pow(0.994, dt));
-        if (bar) bar.style.transform = `scaleX(${round(p / 100, 4)})`;
-        if (pct) pct.textContent = String(Math.floor(p)).padStart(3, '0');
-        if (p > 99.4) {
-          clearTimeout(ceiling);
+      const minDuration = 1200;
+      const startTime = performance.now();
+
+      const stop = Loop.add((dt, now) => {
+        const elapsed = now - startTime;
+        const timeProgress = Math.min(1, elapsed / minDuration);
+
+        let targetProgress = timeProgress * 100;
+        if (!pageLoaded && targetProgress > 90) {
+          targetProgress = 90;
+        } else if (pageLoaded && timeProgress >= 1) {
+          targetProgress = 100;
+        }
+
+        p += (targetProgress - p) * Math.min(1, (dt / 16.7) * 0.15);
+
+        if (bar) bar.style.transform = `scaleX(${round(clamp(p / 100), 4)})`;
+        if (pct) pct.textContent = `${Math.min(100, Math.floor(p))}%`;
+
+        if (p >= 99.5 && elapsed >= minDuration && pageLoaded) {
           stop();
           finish();
         }
@@ -646,8 +666,8 @@
       });
 
       Loop.add(() => {
-        rx = lerp(rx, mx, 0.35); ry = lerp(ry, my, 0.35);
-        dx = lerp(dx, mx, 0.85); dy = lerp(dy, my, 0.85);
+        rx = lerp(rx, mx, 0.7); ry = lerp(ry, my, 0.7);
+        dx = mx; dy = my;
         ring.style.transform = `translate(-50%,-50%) translate3d(${round(rx, 1)}px,${round(ry, 1)}px,0)`;
         dot.style.transform  = `translate(-50%,-50%) translate3d(${round(dx, 1)}px,${round(dy, 1)}px,0)`;
       });
