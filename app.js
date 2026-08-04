@@ -321,18 +321,18 @@
       {
         year: '2025', client: 'Personal project', kind: 'Terminal music player',
         title: 'Kobramusic - a terminal based music player that respects your RAM',
-        desc: 'A terminal-based music player written in Python. Uses `yt-dlp` to pull tracks, so you can listen to music without ever leaving the terminal — and it uses a fraction of the RAM a browser tab running Spotify does.',
+        desc: 'A terminal-based music player built on Textual. Plays local files and YouTube in the same queue via libmpv and yt-dlp, with synced lyrics, album artwork and a real audio visualiser — all inside your terminal, at a fraction of the RAM a browser tab running Spotify uses.',
         kpis: [['Light', 'RAM usage'], ['Terminal', 'Native'], ['Python', 'Powered']],
-        stack: ['Python', 'yt-dlp'],
+        stack: ['Python', 'Textual', 'libmpv', 'yt-dlp'],
         img: 'kobramusic.png',
         role: 'Solo build',
         repo: 'https://github.com/ahnafmusnad/kobramusic',
         problem: 'Browser-based music players are resource hogs. I wanted something that lived in the terminal, where I spend most of my time anyway, and didn\'t eat half my RAM just to play audio.',
         approach: [
-          'Built around `yt-dlp` for fetching audio, wrapped in a lightweight terminal interface.',
-          'The whole point was proving a terminal player could be genuinely usable day-to-day, not just a novelty.',
-          'Minimal dependencies, straightforward Python, and it stays out of the way while doing one thing well.'
-        ],
+    'Built around a typed async event bus: the playback engine, library and downloads never touch UI code, which is what makes `--headless` and full headless testing possible.',
+    'Playback goes through libmpv with a pluggable backend (a silent `NullBackend` runs the whole app in CI), and remote tracks resolve a fresh signed stream URL right before loading so queued YouTube tracks never expire.',
+    'Local files and YouTube live in the same queue, with FTS5 search over 100k+ tracks, smart playlists, lyrics with LRCLIB fallback, and a real-time visualiser.'
+  ],
         outcome: [
           'Genuinely my daily driver for music now.',
           'Lighter on system resources than Spotify by a wide margin.'
