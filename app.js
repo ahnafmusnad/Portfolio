@@ -319,7 +319,7 @@
 
       
       {
-        year: '2025', client: 'Personal project', kind: 'Terminal music player',
+        year: '2026', client: 'Personal project', kind: 'Terminal music player',
         title: 'Kobramusic - a terminal based music player that respects your RAM',
         desc: 'A terminal-based music player built on Textual. Plays local files and YouTube in the same queue via libmpv and yt-dlp, with synced lyrics, album artwork and a real audio visualiser — all inside your terminal, at a fraction of the RAM a browser tab running Spotify uses.',
         kpis: [['Light', 'RAM usage'], ['Terminal', 'Native'], ['Python', 'Powered']],
