@@ -320,13 +320,13 @@
       
       {
         year: '2025', client: 'Personal project', kind: 'Terminal music player',
-        title: 'A terminal music player that respects your RAM',
+        title: 'Kobramusic - a terminal based music player that respects your RAM',
         desc: 'A terminal-based music player written in Python. Uses `yt-dlp` to pull tracks, so you can listen to music without ever leaving the terminal — and it uses a fraction of the RAM a browser tab running Spotify does.',
         kpis: [['Light', 'RAM usage'], ['Terminal', 'Native'], ['Python', 'Powered']],
         stack: ['Python', 'yt-dlp'],
-        img: 'termusic.png',
+        img: 'kobramusic.png',
         role: 'Solo build',
-        repo: 'https://github.com/ahnafmusnad/Termusic',
+        repo: 'https://github.com/ahnafmusnad/kobramusic',
         problem: 'Browser-based music players are resource hogs. I wanted something that lived in the terminal, where I spend most of my time anyway, and didn\'t eat half my RAM just to play audio.',
         approach: [
           'Built around `yt-dlp` for fetching audio, wrapped in a lightweight terminal interface.',
