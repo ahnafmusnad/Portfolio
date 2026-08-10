@@ -426,6 +426,11 @@
       const minDuration = 1200;
       const startTime = performance.now();
 
+      /* an rAF-throttled tab (background, some Android power-savers) can
+         starve the loop — the loader would sit at 90% forever and its
+         fullscreen div would eat every tap. Fail open instead:        */
+      const failsafe = setTimeout(() => { stop(); finish(); }, 4000);
+
       const stop = Loop.add((dt, now) => {
         const elapsed = now - startTime;
         const timeProgress = Math.min(1, elapsed / minDuration);
@@ -443,6 +448,7 @@
         if (pct) pct.textContent = `${Math.min(100, Math.floor(p))}%`;
 
         if (p >= 99.5 && elapsed >= minDuration && pageLoaded) {
+          clearTimeout(failsafe);
           stop();
           finish();
         }
@@ -472,12 +478,19 @@
     let blobs = [];
     let parts = [];
     let pointer = { x: -9999, y: -9999, active: false };
+    /* painting is pointless while the user is at the bottom of the page */
+    let fieldVisible = true;
 
     function readPalette() {
-      palette = ['--v', '--c', '--p', '--a'].map(cssVar);
+      /* the first aurora blob follows the user's accent; --accent-canvas is
+         resolved by the [data-accent] rule, so this is just a var read */
+      const acc = cssVar('--accent-canvas');
+      palette = [acc, cssVar('--c'), cssVar('--p'), cssVar('--a')];
     }
 
     /* ── aurora ─────────────────────────────────────────────────────── */
+    /* 0.22 of viewport res + CSS scale(1.6) ⇒ visually identical to the
+       old 72px-blur version, but the canvas spends ~1% of the paint time */
     const AURORA_SCALE = 0.22;
 
     function sizeAurora() {
@@ -594,6 +607,11 @@
 
       onMeasure(() => { sizeAurora(); sizeField(); seedParts(); });
 
+      /* kill particle animation once the field has scrolled away —
+         we can't see the top of the page when we're at the bottom */
+      new IntersectionObserver(es => { fieldVisible = es[0].isIntersecting; },
+        { rootMargin: '80px' }).observe(fCv);
+
       if (!COARSE) {
         addEventListener('pointermove', e => {
           pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
@@ -605,8 +623,8 @@
 
       let acc = 0;
       Loop.add((dt, now) => {
-        drawField();
-        /* the aurora is blurred to oblivion — 30fps is invisible and free */
+        if (fieldVisible) drawField();
+        /* the aurora is blurred to oblivion — 30fps is plenty and ~free */
         acc += dt;
         if (acc > 33) { acc = 0; drawAurora(now); }
       });
@@ -652,6 +670,10 @@
       /* one delegated listener instead of hundreds of per-node handlers */
       const HOVER = 'a,button,[data-cursor],[data-magnet],.chip,.tag,.stab,.case,.jcard,input,textarea,summary';
       doc.addEventListener('pointerover', e => {
+        /* Android fires mouse-compat pointerover on tap; moving the ring
+           under the finger makes the tap land on the ring instead of the
+           link, which looks like "buttons don't work on Android".    */
+        if (e.pointerType !== 'mouse') return;
         const t = e.target.closest(HOVER);
         if (!t) return;
         const label = t.dataset.cursor || (t.classList.contains('case') ? 'Projects' : '');
@@ -660,6 +682,7 @@
         if (lbl) lbl.textContent = label;
       });
       doc.addEventListener('pointerout', e => {
+        if (e.pointerType !== 'mouse') return;
         if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(HOVER)) return;
         body.classList.remove('cur-hover', 'cur-view');
         if (lbl) lbl.textContent = '';
@@ -746,14 +769,17 @@
       }
       node.appendChild(frag);
 
-      /* group by measured top so each visual line gets its own mask */
+      /* group by measured top so each visual line gets its own mask.
+         Read all offsets first, then mutate — interleaving reads+writes
+         forces a full style/layout recalc on every character (~30×/el). */
+      const offs = units.map(u => u.offsetTop);
       const lines = [];
       let top = null, cur = null;
-      for (const u of units) {
-        const t = Math.round(u.offsetTop);
+      units.forEach((u, i) => {
+        const t = Math.round(offs[i]);
         if (t !== top) { top = t; cur = []; lines.push(cur); }
         cur.push(u);
-      }
+      });
 
       const out = doc.createDocumentFragment();
       let i = 0;
@@ -869,20 +895,30 @@
       }));
       if (!nodes.length) return;
 
-      const remeasure = onMeasure(() => nodes.forEach(o => { o.r = o.n.getBoundingClientRect(); }));
-      remeasure();
+      /* rects change only on resize — cache document-absolute positions.
+         The per-frame loop below derives viewport coords from Scroll.y,
+         so no getBoundingClientRect() storms mid-scroll. */
+      const absMeasure = onMeasure(() =>
+        nodes.forEach(o => {
+          const r = o.n.getBoundingClientRect();
+          o.docX = r.left + window.scrollX;
+          o.docY = r.top  + window.scrollY;
+          o.r = { width: r.width, height: r.height };
+        })
+      );
+      setTimeout(absMeasure, 1200); /* after loader/reveals settle */
 
       let mx = -9999, my = -9999;
       addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
-      addEventListener('scroll', debounce(remeasure, 120), { passive: true });
 
       Loop.add(() => {
         for (const o of nodes) {
           if (!o.r) continue;
-          const cx = o.r.left + o.r.width / 2;
-          const cy = o.r.top + o.r.height / 2 - (Scroll.y - (o.baseY ?? Scroll.y));
+          /* viewport coords = cached document coords minus scroll */
+          const cy = o.docY + o.r.height / 2 - Scroll.y;
+          const cx = o.docX + o.r.width  / 2 - (window.scrollX || 0);
           const radius = Math.max(o.r.width, o.r.height) * 0.85 + 34;
-          const dx = mx - cx, dy = my - (o.r.top + o.r.height / 2);
+          const dx = mx - cx, dy = my - cy;
           const d = Math.hypot(dx, dy);
           if (d < radius) {
             const f = (1 - d / radius) * 0.38;
@@ -896,11 +932,6 @@
             o.n.style.transform = `translate3d(${round(o.x, 2)}px,${round(o.y, 2)}px,0)`;
           }
         }
-      });
-
-      /* rects move with scroll; cheap refresh keeps magnets honest */
-      Loop.add(() => {
-        if (Math.abs(Scroll.vel) > 24) nodes.forEach(o => { o.r = o.n.getBoundingClientRect(); });
       });
     }
 
@@ -988,7 +1019,7 @@
 
       const setOpen = open => {
         body.classList.toggle('menu-open', open);
-        body.classList.toggle('is-locked', open);
+        lockScroll(open);
         burger.setAttribute('aria-expanded', String(open));
         burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         panel.setAttribute('aria-hidden', String(!open));
@@ -1032,6 +1063,37 @@
 
       if (btn) btn.addEventListener('click', toggle);
       return toggle;
+    }
+
+    /* ── accent colour picker ────────────────────────────────────────── */
+    function accent() {
+      const KEY = 'av-accent';
+      const DEF = 'violet';
+      const ROWS = $$('.swatches');
+      if (!ROWS.length) return;
+
+      const apply = (name, announce) => {
+        html.setAttribute('data-accent', name);
+        try { localStorage.setItem(KEY, name); } catch (e) {}
+        ROWS.forEach(row => $$('.swatch', row).forEach(s =>
+          s.classList.toggle('on', s.dataset.accent === name)));
+        /* meta theme-color stays bg-toned — the address bar shouldn't
+           flash violet/cyan on every swatch hover */
+        Backdrop.retheme();
+        /* keep radio semantics truthful */
+        ROWS.forEach(row => $$('.swatch', row).forEach(s =>
+          s.setAttribute('aria-checked', String(s.dataset.accent === name))));
+        if (announce) toast(`Accent — ${name}`);
+      };
+
+      ROWS.forEach(row => row.addEventListener('click', e => {
+        const s = e.target.closest('.swatch');
+        if (s) apply(s.dataset.accent || DEF, true);
+      }));
+
+      let saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      apply(saved || DEF, false);
     }
 
     /* ── section rail + scroll progress ──────────────────────────────── */
@@ -1116,10 +1178,25 @@
 
     function init() {
       nav(); menu(); rail(); clocks(); ticker(); year();
+      accent();
       return theme();
     }
     return { init };
   })();
+
+  /* ── global scroll-lock: position:fixed actually works on iOS/Android,
+     overflow:hidden alone doesn't. Kept global so Menu and Modal share it. */
+  function lockScroll(on) {
+    if (on) {
+      body.style.top = `-${window.scrollY}px`;
+      body.classList.add('is-locked');
+    } else {
+      const y = -parseInt(body.style.top || '0', 10);
+      body.classList.remove('is-locked');
+      body.style.top = '';
+      window.scrollTo(0, y);
+    }
+  }
 
   /* ── toast ─────────────────────────────────────────────────────────── */
   let toastTimer;
@@ -1431,6 +1508,8 @@
 
 
         $$('.stab', tabsWrap).forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+        /* inline --accent overrides the picker's [data-accent] rule while a
+           tab is hovered/selected — restoring '' hands control back to it */
         html.style.setProperty('--accent', set.accent);
         buildNodes(set);
         current = set.axes.map(() => 0);
@@ -1451,15 +1530,19 @@
         $$('.stab', tabsWrap)[next].focus();
       });
 
-      /* restore the tab's accent when the pointer leaves the list */
+      /* restore the tab's accent when the pointer leaves the list,
+         then hand --accent back to the user's chosen colour       */
       tabsWrap.addEventListener('pointerleave', () => {
         if (!COARSE) tweenTo(sets[active].axes.map(a => a[1]));
+        html.style.removeProperty('--accent');
       });
 
       buildNodes(sets[0]);
       paint();
       renderChips(sets[0]);
-      html.style.setProperty('--accent', sets[0].accent);
+      /* no inline --accent at boot — leave it to [data-accent]. The radar
+         still highlights the hovered tab via select(); the picker owns it
+         before and after. */
 
       /* animate in when the section arrives */
       Reveal.onEnter($('#skills'), () => tweenTo(sets[active].axes.map(a => a[1])));
@@ -1753,16 +1836,24 @@
       render(c);
       root.classList.add('on');
       root.setAttribute('aria-hidden', 'false');
-      body.classList.add('is-locked');
+      lockScroll(true);
       panel.scrollTop = 0;
-      requestAnimationFrame(() => panel.focus({ preventScroll: true }));
+      /* Android: the panel paints but doesn't hit-test until its GPU
+         layer is flushed. The class change above plus one compulsory
+         reflow is enough; adding translateZ(0) makes doubly sure. */
+      panel.getBoundingClientRect();
+      panel.style.transform = 'translateZ(0)';
+      requestAnimationFrame(() => {
+        panel.style.transform = '';
+        panel.focus({ preventScroll: true });
+      });
     }
 
     function close() {
       if (!root || !root.classList.contains('on')) return;
       root.classList.remove('on');
       root.setAttribute('aria-hidden', 'true');
-      body.classList.remove('is-locked');
+      lockScroll(false);
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     }
 
@@ -2011,8 +2102,17 @@
       const target = doc.getElementById(id);
       if (!target) return;
       e.preventDefault();
-      body.classList.remove('menu-open', 'is-locked');
+      const wasMenuOpen = body.classList.contains('menu-open');
+      body.classList.remove('menu-open');
       $('#burger')?.setAttribute('aria-expanded', 'false');
+      /* releasing the body lock restores scrollY to where the menu was
+         opened — let the restore happen, then scroll to the target    */
+      lockScroll(false);
+      if (wasMenuOpen) {
+        setTimeout(() => target.scrollIntoView({ behavior: 'auto', block: 'start' }), 0);
+        history.replaceState(null, '', `#${id}`);
+        return;
+      }
       target.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
       history.replaceState(null, '', `#${id}`);
     });

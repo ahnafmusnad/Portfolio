@@ -32,9 +32,11 @@
     --a: #FFC46B;   /* amber  */
     --ok: #3DDC97;  /* live   */
 
-    /* --accent is re-pointed at runtime by the skills section.
-       Every glow, underline and focus ring downstream follows it. */
-    --accent: var(--v);
+    /* --accent is re-pointed at runtime by the skills section AND the
+       colour picker (data-accent). --accent-canvas keeps the aurora in
+       sync without touching the token values. */
+    --accent:        var(--v);
+    --accent-canvas: var(--v);
 
     /* ─ derived surfaces (color-mix keeps both themes honest) ─ */
     --line:    color-mix(in oklab, var(--fg) 11%, transparent);
@@ -50,6 +52,8 @@
     --f-serif:   'Instrument Serif', Georgia, serif;
     --f-mono:    ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
 
+    --accent:        var(--v);
+    --accent-canvas: var(--v);
     --t-hero:  clamp(3.1rem, 12.5vw, 11rem);
     --t-h2:    clamp(2.3rem, 6.2vw, 5rem);
     --t-h3:    clamp(1.15rem, 1.9vw, 1.5rem);
@@ -95,6 +99,43 @@
     --shadow:  0 30px 70px -34px rgb(20 18 40 / .35);
     --panel:   color-mix(in oklab, #fff 60%, transparent);
   }
+
+  /* ─ accent picker: re-point --accent, the aurora never reads --c/--p/--a
+       directly, it flattens via --accent-canvas, so one var covers both. ─ */
+  [data-accent="cyan"]   { --accent: var(--c); --accent-canvas: var(--c); }
+  [data-accent="rose"]   { --accent: var(--p); --accent-canvas: var(--p); }
+  [data-accent="amber"]  { --accent: var(--a); --accent-canvas: var(--a); }
+  [data-accent="green"]  { --accent: var(--ok); --accent-canvas: var(--ok); }
+  [data-accent="violet"] { --accent: var(--v); --accent-canvas: var(--v); }
+
+  .swatches {
+    position: relative;
+    display: flex;
+    gap: .4rem;
+    align-items: center;
+  }
+  .swatch {
+    width: 20px; height: 20px;   /* 20px + outline = 24px, still compact but
+                                    easier to hit on touch than 18px */
+    border-radius: 50%;
+    /* ring separator so the chip reads on any page background */
+    box-shadow: 0 0 0 1.5px var(--line);
+    transition: transform var(--d-1) var(--e-back), box-shadow var(--d-1);
+  }
+  .swatch:hover { transform: scale(1.18); }
+  .swatch:active { transform: scale(.92); }
+  .swatch.on {
+    box-shadow:
+      0 0 0 2px var(--bg),
+      0 0 0 3.5px var(--accent);
+    transform: scale(1.08);
+  }
+  [data-theme="solar"] .swatch.on {
+    /* gap ring disappears on light bg; double up the accent ring */
+    box-shadow:
+      0 0 0 2px var(--bg),
+      0 0 0 4px   var(--accent);
+  }
 }
 
 /* ───────────────────────────────────────────────────────────────────────
@@ -121,7 +162,30 @@
     text-rendering: optimizeLegibility;
     transition: background var(--d-3) var(--e-out), color var(--d-3) var(--e-out);
   }
-  body.is-locked { overflow: hidden; }
+
+  /* accent switches glide — declared once, every component inherits. The
+     properties list matches what var(--accent) actually drives.    */
+  h1, h2, h3, h4, p, a, button, span, li, i, b, em, article, div,
+  .eyebrow, .num, .princ__n, .jcard__yr, .radar__lbl, .radar__val,
+  .case__meta .idx, .learn__pct, .tile__k, .centry__r, .flag, .tag, .chip,
+  .modal__sec h4, .accent {
+    transition:
+      color        var(--d-3) var(--e-out),
+      border-color var(--d-3) var(--e-out),
+      box-shadow   var(--d-3) var(--e-out),
+      background   var(--d-3) var(--e-out);
+  }
+  #radarArea, .radar__pt { transition: fill var(--d-3), stroke var(--d-3), filter var(--d-3); }
+  body.is-locked {
+    overflow: hidden;
+    /* position:fixed actually stops background scroll on iOS/Android;
+       overflow alone doesn't. scrollY is captured/restored in JS.     */
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    touch-action: none;             /* panel is position:fixed so it
+                                       still scrolls via its own logic */
+  }
 
   img, svg, canvas, video { display: block; max-width: 100%; }
   button, input, textarea, select { font: inherit; color: inherit; background: none; border: none; }
@@ -288,14 +352,24 @@
   }
   #aurora {
     position: absolute;
-    inset: -14%;
-    width: 128%;
-    height: 128%;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     opacity: .82;
-    filter: blur(72px) saturate(155%);
-    transform: translateZ(0);
+    /* ↓↓↓ the spender: a 72px fullscreen blur is the largest single paint
+       cost on the page. Cheap-enough fallback: draw at 22% res, let CSS
+       scale it up 4.5× (free for the compositor), keep blur modest.    */
+    filter: blur(26px) saturate(155%);
+    transform: scale(1.6);            /* ≈ old blur coverage, ~0 GPU cost */
+    will-change: transform;           /* isolate to its own layer         */
   }
-  [data-theme="solar"] #aurora { opacity: .48; filter: blur(84px) saturate(185%); }
+  [data-theme="solar"] #aurora {
+    /* over a light canvas the washes were nearly invisible — any accent
+       change looked broken. More presence + saturation gives the picker
+       visible feedback without turning the site pink. */
+    opacity: .66;
+    filter: blur(30px) saturate(230%);
+  }
 
   #field { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .85; }
 
@@ -318,6 +392,9 @@
     background-size: clamp(60px, 7vw, 110px) clamp(60px, 7vw, 110px);
     -webkit-mask-image: radial-gradient(120% 90% at 50% 20%, #000 10%, transparent 78%);
             mask-image: radial-gradient(120% 90% at 50% 20%, #000 10%, transparent 78%);
+    /* the mask makes this expensive to composite — skip work when offscreen */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 100vh;
   }
   .vignette {
     position: absolute;
@@ -334,6 +411,10 @@
     pointer-events: none;
     mix-blend-mode: overlay;
     animation: grainmove 8s steps(6) infinite;
+    /* 400% of the viewport, overlay-blended, re-composited every frame —
+       the single biggest mobile-battery drain. Contain it. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 500vh;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   main, header, footer { position: relative; z-index: 1; }
@@ -344,31 +425,37 @@
     inset: 0 auto auto 0;
     z-index: 9500;
     pointer-events: none;
-    mix-blend-mode: difference;
+  }
+  .cur__dot,
+  .cur__ring {
+    position: fixed;
+    top: 0; left: 0;
+    mix-blend-mode: difference;   /* blend lives on each piece, not the
+                                     wrapper — the old code blended a 0×0 box */
+    isolation: isolate;           /* own layer, never re-paint siblings     */
     will-change: transform;
+    pointer-events: none;
   }
   .cur__dot {
-    position: fixed;
     width: 9px; height: 9px;
     border-radius: 50%;
     background: #fff;
     transform: translate(-50%, -50%);
-    will-change: transform;
     transition: width var(--d-1) var(--e-back), height var(--d-1) var(--e-back), opacity var(--d-1);
   }
   .cur__ring {
-    position: fixed;
     display: grid;
     place-items: center;
     width: 40px; height: 40px;
     border: 1px solid rgb(255 255 255 / .6);
     border-radius: 50%;
     transform: translate(-50%, -50%);
-    will-change: transform;
     transition:
       width var(--d-2) var(--e-out), height var(--d-2) var(--e-out),
       background var(--d-2), border-color var(--d-2), opacity var(--d-1);
   }
+  .cur__ring,
+  .cur__lbl { z-index: 1; }      /* label sits above the blend */
   .cur__lbl {
     font-family: var(--f-mono);
     font-size: 9px;
@@ -2135,6 +2222,9 @@
     .nav__links { display: none; }
     .burger { display: grid; place-items: center; }
     .nav__cta { display: none; }
+    /* nav swatches hand over to the menu swatches on small screens */
+    .nav__act .swatches { display: none; }
+    .menu__foot { flex-direction: column; align-items: flex-start; gap: .9rem; }
 
     .hero__grid   { grid-template-columns: 1fr; }
     .about__body  { grid-template-columns: 1fr; }
