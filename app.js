@@ -181,32 +181,44 @@
 
     journey: [
       {
-        yr: '2013 — 2014', badge: '◇',
+        yr: '2013 — 2014', datetime: '2013/2014', badge: '◇',
         t: 'Chittagong Ideal School',
         s: 'Primary Education',
         d: 'This is where my journey began as a student, but my family had to relocate for work, so I couldn\'t continue there.',
-        tags: ['Beginnings']
+        tags: ['Beginnings'],
+        img: 'images/school-chittagong-ideal-school.webp',
+        imgW: 900, imgH: 650,
+        imgAlt: 'Chittagong Ideal High School campus building in Chattogram, Bangladesh'
       },
       {
-        yr: '2015 — 2016', badge: '◈',
+        yr: '2015 — 2016', datetime: '2015/2016', badge: '◈',
         t: 'Cox\'s Bazar Collegiate and KG School',
         s: 'Primary Education',
         d: 'A school in my native village where I made a lot of memories.',
-        tags: ['Village school']
+        tags: ['Village school'],
+        img: 'images/school-coxs-bazar-collegiate-kg.webp',
+        imgW: 900, imgH: 675,
+        imgAlt: 'Ahnaf Abrar Musnad receiving an award at Cox’s Bazar Collegiate and KG School'
       },
       {
-        yr: '2017 — 2019', badge: '✦',
+        yr: '2017 — 2019', datetime: '2017/2019', badge: '✦',
         t: 'West Nasirabad City Corporation Kindergarten School',
         s: 'Primary Education',
         d: 'A phase of dealing with continuous school changes — some friends from here are still with me today.',
-        tags: ['Adaptability']
+        tags: ['Adaptability'],
+        img: 'images/school-west-nasirabad-kindergarten.webp',
+        imgW: 900, imgH: 884,
+        imgAlt: 'Emblem of West Nasirabad Abdul Hakim City Corporation Kindergarten School in Chattogram'
       },
       {
-        yr: '2020 — 2026', badge: '◉',
+        yr: '2020 — 2026', datetime: '2020/2026', badge: '◉',
         t: 'Government Muslim High School',
         s: 'Middle School / SSC',
         d: 'Took the admission tests, got in, and sat my SSC examination here.',
-        tags: ['SSC']
+        tags: ['SSC'],
+        img: 'images/school-government-muslim-high.webp',
+        imgW: 548, imgH: 438,
+        imgAlt: 'Ahnaf Abrar Musnad with classmates at Government Muslim High School in Chattogram'
       }
     ],
 
@@ -271,12 +283,15 @@
       {
         year: '2026', client: 'Personal project', kind: 'Portfolio',
         title: 'A portfolio built from scratch, no framework needed',
-        desc: 'This is a portfolio which is built by raw and vanilla web technologies. But I dont line Vanilla OS!!',
+        desc: 'This is a portfolio built with raw, vanilla web technologies — zero frameworks, zero build step. But I don\'t like Vanilla OS!!',
         kpis: [['0', 'Dependencies'], ['100%', 'Mine'], ['Fast', 'Performance']],
         stack: ['HTML', 'CSS', 'Vanilla JS'],
-        img: 'porto.png',
+        img: 'images/project-portfolio-vanilla-web.webp',
+        imgW: 960, imgH: 576,
+        imgAlt: 'Screenshot of Ahnaf Abrar Musnad’s hand-built vanilla HTML, CSS, and JavaScript portfolio website',
         role: 'Solo build, for fun',
         repo: 'https://github.com/ahnafmusnad/Portfolio',
+        repoLabel: 'GitHub',
         problem: 'I wanted a portfolio that was truly mine — every line of code written by me, no frameworks hiding the details, no build step obscuring what\'s actually happening.',
         approach: [
           'Built entirely with vanilla web technologies — animated canvas backdrop, custom smooth-scroll reveal system, an interactive skills radar chart, and a dark/light theme toggle.',
@@ -288,51 +303,47 @@
           'I understand every line of it because I wrote every line of it.'
         ]
       },
-
-
-
-{
-  year: '2026', client: 'Personal project', kind: 'Full-stack website',
-  title: 'The Museum of Almost — a digital museum of near-misses',
-  desc: 'A five-wing virtual museum of documented historical near-misses, with a Django backend behind a mood-first, hand-built frontend.',
-  kpis: [['Full-stack', 'Django'], ['Editorial', 'Design'], ['Interactive', 'Frontend']],
-  stack: ['Python', 'Django', 'HTML', 'CSS', 'Vanilla JS'],
-  img: 'museum-of-almost.png',
-  role: 'Concept, design direction, frontend & backend build',
-  repo: 'https://museumofalmost.onrender.com/',
-  problem: 'In today\'s world, uniqueness is a commodity. I wanted to build a museum that celebrated the almosts — the near-misses, the "what ifs", the historical events that could have gone differently.',
-  approach: [
-    'Built the frontend from raw HTML/CSS/JS, with a focus on minimalism and uniqueness.',
-    'Used Django to handle exhibit storage, the "Submit an Almost" loan-card form, and newsletter signups, replacing the placeholder client-side form handlers with real models and views.',
-    'Kept the frontend\'s atmosphere intact, a cursor-following flashlight, day/night toggle, and an ambient Web Audio room tone — while moving content and form handling server-side.'
-  ],
-  outcome: [
-    'A working full-stack site: real submissions land in the database, the newsletter form actually stores addresses, and exhibits can be managed through Django admin rather than hardcoded in JS.',
-    'Learned a lot about Django\'s ORM, views, and forms, and how to integrate a backend with a custom frontend without losing the original design intent.'
-  ]
-},
-
-
-
-
-
-
-      
+      {
+        year: '2026', client: 'Personal project', kind: 'Full-stack website',
+        title: 'The Museum of Almost — a digital museum of near-misses',
+        desc: 'A five-wing virtual museum of documented historical near-misses, with a Django backend behind a mood-first, hand-built frontend.',
+        kpis: [['Full-stack', 'Django'], ['Editorial', 'Design'], ['Interactive', 'Frontend']],
+        stack: ['Python', 'Django', 'HTML', 'CSS', 'Vanilla JS'],
+        img: 'images/project-museum-of-almost.webp',
+        imgW: 1263, imgH: 656,
+        imgAlt: 'The Museum of Almost full-stack Django virtual museum website landing page by Ahnaf Abrar Musnad',
+        role: 'Concept, design direction, frontend & backend build',
+        repo: 'https://museumofalmost.onrender.com/',
+        repoLabel: 'Live site',
+        problem: 'In today\'s world, uniqueness is a commodity. I wanted to build a museum that celebrated the almosts — the near-misses, the "what ifs", the historical events that could have gone differently.',
+        approach: [
+          'Built the frontend from raw HTML/CSS/JS, with a focus on minimalism and uniqueness.',
+          'Used Django to handle exhibit storage, the "Submit an Almost" loan-card form, and newsletter signups, replacing the placeholder client-side form handlers with real models and views.',
+          'Kept the frontend\'s atmosphere intact, a cursor-following flashlight, day/night toggle, and an ambient Web Audio room tone — while moving content and form handling server-side.'
+        ],
+        outcome: [
+          'A working full-stack site: real submissions land in the database, the newsletter form actually stores addresses, and exhibits can be managed through Django admin rather than hardcoded in JS.',
+          'Learned a lot about Django\'s ORM, views, and forms, and how to integrate a backend with a custom frontend without losing the original design intent.'
+        ]
+      },
       {
         year: '2026', client: 'Personal project', kind: 'Terminal music player',
         title: 'Kobramusic - a terminal based music player that respects your RAM',
         desc: 'A terminal-based music player built on Textual. Plays local files and YouTube in the same queue via libmpv and yt-dlp, with synced lyrics, album artwork and a real audio visualiser — all inside your terminal, at a fraction of the RAM a browser tab running Spotify uses.',
         kpis: [['Light', 'RAM usage'], ['Terminal', 'Native'], ['Python', 'Powered']],
         stack: ['Python', 'Textual', 'libmpv', 'yt-dlp'],
-        img: 'kobramusic.png',
+        img: 'images/project-kobramusic-terminal-player.webp',
+        imgW: 1280, imgH: 768,
+        imgAlt: 'Kobramusic Python Textual terminal music player running on Arch Linux with queue, lyrics, and audio visualiser',
         role: 'Solo build',
         repo: 'https://github.com/ahnafmusnad/kobramusic',
+        repoLabel: 'GitHub',
         problem: 'Browser-based music players are resource hogs. I wanted something that lived in the terminal, where I spend most of my time anyway, and didn\'t eat half my RAM just to play audio.',
         approach: [
-    'Built around a typed async event bus: the playback engine, library and downloads never touch UI code, which is what makes `--headless` and full headless testing possible.',
-    'Playback goes through libmpv with a pluggable backend (a silent `NullBackend` runs the whole app in CI), and remote tracks resolve a fresh signed stream URL right before loading so queued YouTube tracks never expire.',
-    'Local files and YouTube live in the same queue, with FTS5 search over 100k+ tracks, smart playlists, lyrics with LRCLIB fallback, and a real-time visualiser.'
-  ],
+          'Built around a typed async event bus: the playback engine, library and downloads never touch UI code, which is what makes `--headless` and full headless testing possible.',
+          'Playback goes through libmpv with a pluggable backend (a silent `NullBackend` runs the whole app in CI), and remote tracks resolve a fresh signed stream URL right before loading so queued YouTube tracks never expire.',
+          'Local files and YouTube live in the same queue, with FTS5 search over 100k+ tracks, smart playlists, lyrics with LRCLIB fallback, and a real-time visualiser.'
+        ],
         outcome: [
           'Genuinely my daily driver for music now.',
           'Lighter on system resources than Spotify by a wide margin.'
@@ -401,35 +412,46 @@
       }
     }
 
-    function finish() {
+    function finish(immediate) {
       if (done) return;
       done = true;
+      try { sessionStorage.setItem('naad-seen', '1'); } catch (e) {}
       if (pct) pct.textContent = '100%';
       if (bar) bar.style.transform = 'scaleX(1)';
-      setTimeout(() => {
+      const reveal = () => {
         body.classList.add('loaded');
         html.setAttribute('data-ready', '');
+        if (root) root.setAttribute('aria-hidden', 'true');
         callbacks.forEach(fn => fn());
-      }, REDUCE ? 60 : 260);
+      };
+      if (immediate) reveal();
+      else setTimeout(reveal, REDUCE ? 40 : 180);
     }
 
     function run() {
+      let seen = false;
+      try { seen = sessionStorage.getItem('naad-seen') === '1'; } catch (e) {}
+      if (REDUCE || seen) {
+        finish(true);
+        return;
+      }
+
       build();
 
       let p = 0;
       let pageLoaded = doc.readyState === 'complete';
       if (!pageLoaded) {
         addEventListener('load', () => { pageLoaded = true; }, { once: true });
-        setTimeout(() => { pageLoaded = true; }, 2200);
+        setTimeout(() => { pageLoaded = true; }, 1400);
       }
 
-      const minDuration = 1200;
+      const minDuration = 500;
       const startTime = performance.now();
 
       /* an rAF-throttled tab (background, some Android power-savers) can
          starve the loop — the loader would sit at 90% forever and its
          fullscreen div would eat every tap. Fail open instead:        */
-      const failsafe = setTimeout(() => { stop(); finish(); }, 4000);
+      const failsafe = setTimeout(() => { stop(); finish(false); }, 2200);
 
       const stop = Loop.add((dt, now) => {
         const elapsed = now - startTime;
@@ -442,15 +464,15 @@
           targetProgress = 100;
         }
 
-        p += (targetProgress - p) * Math.min(1, (dt / 16.7) * 0.15);
+        p += (targetProgress - p) * Math.min(1, (dt / 16.7) * 0.22);
 
         if (bar) bar.style.transform = `scaleX(${round(clamp(p / 100), 4)})`;
         if (pct) pct.textContent = `${Math.min(100, Math.floor(p))}%`;
 
-        if (p >= 99.5 && elapsed >= minDuration && pageLoaded) {
+        if (p >= 99 && elapsed >= minDuration && pageLoaded) {
           clearTimeout(failsafe);
           stop();
-          finish();
+          finish(false);
         }
       });
     }
@@ -785,10 +807,12 @@
       let i = 0;
       for (const line of lines) {
         const ln = el('span', 'ln');
+        ln.setAttribute('aria-hidden', 'true');
         for (const u of line) { u.style.setProperty('--i', i++); ln.appendChild(u); }
         out.appendChild(ln);
       }
       node.textContent = '';
+      node.setAttribute('aria-label', source);
       node.appendChild(out);
     }
 
@@ -1047,7 +1071,9 @@
         // Switch about photo based on theme
         const aboutPhoto = $('.about__photo img');
         if (aboutPhoto) {
-          aboutPhoto.src = name === 'solar' ? 'loe.png' : 'oe.png';
+          aboutPhoto.src = name === 'solar'
+            ? 'images/ahnaf-abrar-musnad-light.webp'
+            : 'images/ahnaf-abrar-musnad-dark.webp';
         }
 
         Backdrop.retheme();
@@ -1263,17 +1289,16 @@
     if (!sect || !track) return;
 
     track.innerHTML = '';
-    const journeyPhotos = ['ideal.png', 'lama.JPG', 'nasi.jpg', 'muslim.png', 'schol.JPG', null];
-    DATA.journey.forEach((item, index) => {
+    DATA.journey.forEach((item) => {
       const card = el('article', 'jcard glass');
       card.setAttribute('data-tilt', '');
-      const photoHtml = journeyPhotos[index]
-        ? `<img src="${journeyPhotos[index]}" alt="" style="width:100%;height:100%;object-fit:cover;">`
+      const photoHtml = item.img
+        ? `<img src="${item.img}" alt="${item.imgAlt || item.t}" width="${item.imgW || 900}" height="${item.imgH || 675}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;">`
         : `<div class="jcard__photo-placeholder"><span class="jcard__photo-text">No photo</span></div>`;
       card.innerHTML = `
         <div class="jcard__header">
           <span class="jcard__badge" aria-hidden="true">${item.badge}</span>
-          <span class="jcard__yr">${item.yr}</span>
+          <time class="jcard__yr" datetime="${item.datetime || ''}">${item.yr}</time>
           <h3 class="jcard__t">${item.t}</h3>
           <p class="jcard__s">${item.s}</p>
         </div>
@@ -1360,7 +1385,8 @@
       let target = sets[0].axes.map(a => a[1]);
       let tweening = null;
 
-      /* tabs */
+      /* tabs — clear pre-rendered SEO markup before attaching interactive controls */
+      tabsWrap.innerHTML = '';
       sets.forEach((s, i) => {
         const b = el('button', 'stab');
         b.type = 'button';
@@ -1733,6 +1759,8 @@
     function build() {
       const wrap = $('#cases');
       if (!wrap) return;
+      wrap.innerHTML = '';
+      items = [];
 
       DATA.cases.forEach((c, i) => {
         const node = el('article', 'case');
@@ -1740,12 +1768,12 @@
         node.setAttribute('data-cursor', 'Projects');
         node.setAttribute('role', 'button');
         node.setAttribute('tabindex', '0');
-        node.setAttribute('aria-label', `${c.title} — open projects`);
+        node.setAttribute('aria-label', `${c.title} — open project breakdown`);
         node.innerHTML = `
           <div class="case__body">
             <p class="case__meta">
               <span class="idx">${String(i + 1).padStart(2, '0')}</span>
-              <span>${c.year}</span><span>·</span><span>${c.client}</span><span>·</span><span>${c.kind}</span>
+              <time datetime="${c.year}">${c.year}</time><span>·</span><span>${c.client}</span><span>·</span><span>${c.kind}</span>
             </p>
             <h3 class="case__t">${c.title}</h3>
             <p class="case__d">${c.desc}</p>
@@ -1753,16 +1781,23 @@
               ${c.kpis.map(k => `<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}
             </div>
             <div class="case__stack">${c.stack.map(s => `<span class="tag">${s}</span>`).join('')}</div>
-            <div><span class="btn" aria-hidden="true">Read the projects <span class="ar">↗</span></span></div>
+            <div class="case__actions">
+              <span class="btn" aria-hidden="true">Read the projects <span class="ar">↗</span></span>
+              ${c.repo ? `<a class="tag" href="${c.repo}" target="_blank" rel="noopener noreferrer" data-ext aria-label="Open ${c.title} (${c.repoLabel || 'Project'})">${c.repoLabel || 'View'} ↗</a>` : ''}
+            </div>
           </div>
           <div class="case__art">
-            <img src="${c.img}" alt="${c.title}" loading="lazy">
+            <img src="${c.img}" alt="${c.imgAlt || c.title}" width="${c.imgW || 1200}" height="${c.imgH || 675}" loading="lazy" decoding="async">
             <span class="case__shine" aria-hidden="true"></span>
             <span class="case__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
           </div>`;
 
-        node.addEventListener('click', () => Modal.open(i));
+        node.addEventListener('click', e => {
+          if (e.target.closest('a[data-ext]')) return;
+          Modal.open(i);
+        });
         node.addEventListener('keydown', e => {
+          if (e.target.closest('a[data-ext]')) return;
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); Modal.open(i); }
         });
 
@@ -1826,7 +1861,7 @@
         <div class="modal__sec"><h4>Stack</h4>
           <div class="case__stack">${c.stack.map(s => `<span class="tag">${s}</span>`).join('')}</div>
         </div>
-        ${c.repo ? `<div class="modal__sec"><a class="btn" href="${c.repo}" target="_blank" rel="noopener">View Project <span class="ar">↗</span></a></div>` : ''}`;
+        ${c.repo ? `<div class="modal__sec"><a class="btn" href="${c.repo}" target="_blank" rel="noopener noreferrer">View Project <span class="ar">↗</span></a></div>` : ''}`;
     }
 
     function open(i) {
@@ -1951,7 +1986,7 @@
       });
     });
 
-    form.addEventListener('submit', e => {
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       let firstBad = null;
       for (const key in fields) {
@@ -1971,13 +2006,25 @@
       if (btn) { btn.disabled = true; btn.style.opacity = '.6'; }
       if (msg) msg.textContent = 'Sending…';
 
-      /* no backend wired up — swap this for your endpoint */
-      setTimeout(() => {
-        form.reset();
-        if (msg) msg.textContent = 'Message received. Reply within 24 hours.';
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        });
+        const result = await response.json();
+        if (result.success) {
+          form.reset();
+          if (msg) msg.textContent = "Message sent — thanks! I'll get back to you soon.";
+          toast('Thanks — message sent');
+        } else {
+          if (msg) msg.textContent = 'Something went wrong. Please try again.';
+        }
+      } catch (err) {
+        if (msg) msg.textContent = 'Network error — please try again.';
+      } finally {
         if (btn) { btn.disabled = false; btn.style.opacity = ''; }
-        toast('Thanks — message sent');
-      }, 950);
+      }
     });
   }
 

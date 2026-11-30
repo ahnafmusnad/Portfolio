@@ -1,0 +1,33 @@
+# Robots.txt — Ahnaf Abrar Musnad (NAAD) Portfolio
+# https://itzmusnad.netlify.app/
+
+User-agent: *
+Allow: /
+
+# Major search engines & image crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI search & answer engine crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://itzmusnad.netlify.app/sitemap.xml
