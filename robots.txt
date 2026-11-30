@@ -1,5 +1,5 @@
 # Robots.txt — Ahnaf Abrar Musnad (NAAD) Portfolio
-# https://itzmusnad.netlify.app/
+# https://muzie-dev.vercel.app/
 
 User-agent: *
 Allow: /
@@ -30,4 +30,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://itzmusnad.netlify.app/sitemap.xml
+Sitemap: https://muzie-dev.vercel.app/sitemap.xml

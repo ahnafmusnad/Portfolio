@@ -1,0 +1,102 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains; preload" }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/site.webmanifest",
+      "headers": [
+        { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=604800" }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/favicon.ico",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/favicon.svg",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/style.css",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/app.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/404.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, follow" }
+      ]
+    }
+  ],
+  "redirects": [
+    { "source": "/oe.png", "destination": "/images/ahnaf-abrar-musnad-dark.webp", "permanent": true },
+    { "source": "/loe.png", "destination": "/images/ahnaf-abrar-musnad-light.webp", "permanent": true },
+    { "source": "/musnad.jpg", "destination": "/images/ahnaf-abrar-musnad-portrait.jpg", "permanent": true },
+    { "source": "/port.png", "destination": "/images/ahnaf-abrar-musnad-og-preview.png", "permanent": true },
+    { "source": "/prizes.jpg", "destination": "/images/award-academic-trophies-shelf.jpg", "permanent": true },
+    { "source": "/schol.JPG", "destination": "/images/award-primary-scholarship-ceremony.jpg", "permanent": true },
+    { "source": "/nix.png", "destination": "/images/community-arch-nixos-linux.webp", "permanent": true },
+    { "source": "/series.jpg", "destination": "/images/interest-books-series-anime.webp", "permanent": true },
+    { "source": "/mine.png", "destination": "/images/interest-gaming-minecraft-fortnite.webp", "permanent": true },
+    { "source": "/linux.png", "destination": "/images/interest-linux-distros.webp", "permanent": true },
+    { "source": "/ufc.jpeg", "destination": "/images/interest-ufc-fight-night.webp", "permanent": true },
+    { "source": "/kobramusic.png", "destination": "/images/project-kobramusic-terminal-player.webp", "permanent": true },
+    { "source": "/museum-of-almost.png", "destination": "/images/project-museum-of-almost.webp", "permanent": true },
+    { "source": "/porto.png", "destination": "/images/project-portfolio-vanilla-web.webp", "permanent": true },
+    { "source": "/termusic.png", "destination": "/images/project-termusic-terminal.webp", "permanent": true },
+    { "source": "/ideal.png", "destination": "/images/school-chittagong-ideal-school.webp", "permanent": true },
+    { "source": "/lama.JPG", "destination": "/images/school-coxs-bazar-collegiate-kg.webp", "permanent": true },
+    { "source": "/muslim.png", "destination": "/images/school-government-muslim-high.webp", "permanent": true },
+    { "source": "/nasi.jpg", "destination": "/images/school-west-nasirabad-kindergarten.webp", "permanent": true }
+  ]
+}

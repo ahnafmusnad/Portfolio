@@ -1,12 +1,12 @@
 # Ahnaf Abrar Musnad (NAAD)
 
-> Personal portfolio of Ahnaf Abrar Musnad (also known as Musnad / NAAD / ahnafmusnad) — a student, web & Python developer, and Arch Linux enthusiast based in Chattogram, Bangladesh.
+> Personal portfolio of Ahnaf Abrar Musnad (also known as Musnad / NAAD / ahnafmusnad / muzie-dev) — a student, web & Python developer, and Arch Linux enthusiast based in Chattogram, Bangladesh.
 
 ## Overview
 - **Full Name**: Ahnaf Abrar Musnad
-- **Handles / Brand**: NAAD, Musnad, `ahnafmusnad`, `itzmusnad`
+- **Handles / Brand**: NAAD, Musnad, `ahnafmusnad`, `muzie-dev`
 - **Location**: Chattogram, Bangladesh (GMT+6)
-- **Website**: https://itzmusnad.netlify.app/
+- **Website**: https://muzie-dev.vercel.app/
 - **GitHub**: https://github.com/ahnafmusnad
 - **Instagram**: https://www.instagram.com/_.ahnaf_abrar._/
 - **Email**: ahnafabrarmusnad@gmail.com
