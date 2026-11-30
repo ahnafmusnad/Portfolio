@@ -2,105 +2,55 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://itzmusnad.netlify.app/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-
+    <loc>https://muzie-dev.vercel.app/</loc>
+    <lastmod>2026-11-29</lastmod>
     <image:image>
-      <image:loc>https://itzmusnad.netlify.app/images/ahnaf-abrar-musnad-og-preview.png</image:loc>
-      <image:title>Ahnaf Abrar Musnad (NAAD) — Portfolio Banner</image:title>
-      <image:caption>Student, Developer &amp; Linux Enthusiast portfolio banner of Ahnaf Abrar Musnad</image:caption>
+      <image:loc>https://muzie-dev.vercel.app/images/ahnaf-abrar-musnad-og-preview.png</image:loc>
     </image:image>
-
     <image:image>
-      <image:loc>https://itzmusnad.netlify.app/images/ahnaf-abrar-musnad-portrait.jpg</image:loc>
-      <image:title>Ahnaf Abrar Musnad Portrait</image:title>
-      <image:caption>Outdoor portrait of Ahnaf Abrar Musnad, developer and Arch Linux enthusiast from Chattogram, Bangladesh</image:caption>
+      <image:loc>https://muzie-dev.vercel.app/images/ahnaf-abrar-musnad-portrait.jpg</image:loc>
     </image:image>
-
     <image:image>
-      <image:loc>https://itzmusnad.netlify.app/images/ahnaf-abrar-musnad-dark.webp</image:loc>
-      <image:title>Ahnaf Abrar Musnad Dark Silhouette Portrait</image:title>
-      <image:caption>Dark-theme silhouette portrait of Ahnaf Abrar Musnad</image:caption>
+      <image:loc>https://muzie-dev.vercel.app/images/ahnaf-abrar-musnad-dark.webp</image:loc>
     </image:image>
-
     <image:image>
-      <image:loc>https://itzmusnad.netlify.app/images/ahnaf-abrar-musnad-light.webp</image:loc>
-      <image:title>Ahnaf Abrar Musnad Monochrome Silhouette Portrait</image:title>
-      <image:caption>Light-theme monochrome portrait of Ahnaf Abrar Musnad</image:caption>
+      <image:loc>https://muzie-dev.vercel.app/images/ahnaf-abrar-musnad-light.webp</image:loc>
     </image:image>
-
     <image:image>
-      <image:loc>https://itzmusnad.netlify.app/images/project-kobramusic-terminal-player.webp</image:loc>
-      <image:title>Kobramusic — Python Terminal Music Player</image:title>
-      <image:caption>Kobramusic terminal music player built with Python, Textual, libmpv, and yt-dlp by Ahnaf Abrar Musnad</image:caption>
+      <image:loc>https://muzie-dev.vercel.app/images/project-kobramusic-terminal-player.webp</image:loc>
     </image:image>
-
     <image:image>
-      <image:loc>https://itzmusnad.netlify.app/images/project-museum-of-almost.webp</image:loc>
-      <image:title>The Museum of Almost — Full-Stack Django Virtual Museum</image:title>
-      <image:caption>Landing page of The Museum of Almost, a full-stack Django and vanilla JS web app by Ahnaf Abrar Musnad</image:caption>
+      <image:loc>https://muzie-dev.vercel.app/images/project-museum-of-almost.webp</image:loc>
     </image:image>
-
     <image:image>
-      <image:loc>https://itzmusnad.netlify.app/images/project-portfolio-vanilla-web.webp</image:loc>
-      <image:title>NAAD Vanilla Portfolio Website</image:title>
-      <image:caption>Zero-dependency vanilla HTML, CSS, and JavaScript portfolio website built by Ahnaf Abrar Musnad</image:caption>
+      <image:loc>https://muzie-dev.vercel.app/images/project-portfolio-vanilla-web.webp</image:loc>
     </image:image>
-
     <image:image>
-      <image:loc>https://itzmusnad.netlify.app/images/school-chittagong-ideal-school.webp</image:loc>
-      <image:title>Chittagong Ideal School</image:title>
-      <image:caption>Chittagong Ideal High School campus in Chattogram, Bangladesh</image:caption>
+      <image:loc>https://muzie-dev.vercel.app/images/school-chittagong-ideal-school.webp</image:loc>
     </image:image>
-
     <image:image>
-      <image:loc>https://itzmusnad.netlify.app/images/school-coxs-bazar-collegiate-kg.webp</image:loc>
-      <image:title>Cox's Bazar Collegiate and KG School</image:title>
-      <image:caption>Ahnaf Abrar Musnad receiving an award at Cox's Bazar Collegiate and KG School</image:caption>
+      <image:loc>https://muzie-dev.vercel.app/images/school-coxs-bazar-collegiate-kg.webp</image:loc>
     </image:image>
-
     <image:image>
-      <image:loc>https://itzmusnad.netlify.app/images/school-west-nasirabad-kindergarten.webp</image:loc>
-      <image:title>West Nasirabad City Corporation Kindergarten School</image:title>
-      <image:caption>School crest of West Nasirabad Abdul Hakim City Corporation Kindergarten School</image:caption>
+      <image:loc>https://muzie-dev.vercel.app/images/school-west-nasirabad-kindergarten.webp</image:loc>
     </image:image>
-
     <image:image>
-      <image:loc>https://itzmusnad.netlify.app/images/school-government-muslim-high.webp</image:loc>
-      <image:title>Government Muslim High School, Chattogram</image:title>
-      <image:caption>Ahnaf Abrar Musnad and classmates at Government Muslim High School in Chattogram</image:caption>
+      <image:loc>https://muzie-dev.vercel.app/images/school-government-muslim-high.webp</image:loc>
     </image:image>
-
     <image:image>
-      <image:loc>https://itzmusnad.netlify.app/images/community-arch-nixos-linux.webp</image:loc>
-      <image:title>Arch Linux and NixOS Communities</image:title>
-      <image:caption>Arch User Repository (AUR) and NixOS Linux community participation</image:caption>
+      <image:loc>https://muzie-dev.vercel.app/images/community-arch-nixos-linux.webp</image:loc>
     </image:image>
-
     <image:image>
-      <image:loc>https://itzmusnad.netlify.app/images/interest-gaming-minecraft-fortnite.webp</image:loc>
-      <image:title>Minecraft &amp; Fortnite Gaming</image:title>
-      <image:caption>Gaming interest highlight: Minecraft and Fortnite</image:caption>
+      <image:loc>https://muzie-dev.vercel.app/images/interest-gaming-minecraft-fortnite.webp</image:loc>
     </image:image>
-
     <image:image>
-      <image:loc>https://itzmusnad.netlify.app/images/interest-linux-distros.webp</image:loc>
-      <image:title>25+ Linux Distributions Explored</image:title>
-      <image:caption>Linux distro-hopping across Arch Linux, Ubuntu, NixOS, and more</image:caption>
+      <image:loc>https://muzie-dev.vercel.app/images/interest-linux-distros.webp</image:loc>
     </image:image>
-
     <image:image>
-      <image:loc>https://itzmusnad.netlify.app/images/interest-books-series-anime.webp</image:loc>
-      <image:title>Books, Series and Anime</image:title>
-      <image:caption>300+ books, TV series, manga, and anime finished</image:caption>
+      <image:loc>https://muzie-dev.vercel.app/images/interest-books-series-anime.webp</image:loc>
     </image:image>
-
     <image:image>
-      <image:loc>https://itzmusnad.netlify.app/images/interest-ufc-fight-night.webp</image:loc>
-      <image:title>UFC Fight Cards</image:title>
-      <image:caption>UFC mixed martial arts enthusiasm</image:caption>
+      <image:loc>https://muzie-dev.vercel.app/images/interest-ufc-fight-night.webp</image:loc>
     </image:image>
   </url>
 </urlset>
