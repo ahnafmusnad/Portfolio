@@ -1,0 +1,32 @@
+{
+  "name": "Ahnaf Abrar Musnad (NAAD) — Portfolio",
+  "short_name": "NAAD",
+  "description": "Portfolio of Ahnaf Abrar Musnad — student, web & Python developer, and Arch Linux enthusiast from Chattogram, Bangladesh.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#05060B",
+  "theme_color": "#05060B",
+  "lang": "en",
+  "categories": ["portfolio", "developer", "technology"],
+  "icons": [
+    {
+      "src": "/images/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

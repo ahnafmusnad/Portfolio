@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════
-   ARIN VOSS — styles.css
+   AHNAF ABRAR MUSNAD — style.css
    Cascade layers declare intent up front: later layers always win, so
    nothing here relies on specificity accidents or !important.
 
@@ -52,8 +52,6 @@
     --f-serif:   'Instrument Serif', Georgia, serif;
     --f-mono:    ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
 
-    --accent:        var(--v);
-    --accent-canvas: var(--v);
     --t-hero:  clamp(3.1rem, 12.5vw, 11rem);
     --t-h2:    clamp(2.3rem, 6.2vw, 5rem);
     --t-h3:    clamp(1.15rem, 1.9vw, 1.5rem);
@@ -191,6 +189,7 @@
   button, input, textarea, select { font: inherit; color: inherit; background: none; border: none; }
   button { cursor: pointer; }
   a { color: inherit; text-decoration: none; }
+  address { font-style: normal; }
   ul, ol { list-style: none; }
   q { quotes: '\201C' '\201D'; }
 
@@ -1584,6 +1583,7 @@
     color: var(--muted);
   }
   .case__stack { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .case__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 
   .case__art { position: relative; overflow: hidden; background: #07080f; }
   [data-theme="solar"] .case__art { background: #12131f; }

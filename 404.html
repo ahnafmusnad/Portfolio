@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="midnight">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>404 — Page Not Found | Ahnaf Abrar Musnad (NAAD)</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#05060B">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #05060B;
+    --fg: #EEF0F8;
+    --muted: #878DA8;
+    --v: #7C5CFF;
+    --c: #26D8E8;
+    --line: rgba(238, 240, 248, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    background: radial-gradient(60% 50% at 50% 0%, rgba(124, 92, 255, 0.16), transparent 70%), var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    text-align: center;
+  }
+  main { max-width: 520px; display: grid; gap: 1.25rem; justify-items: center; }
+  .code {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(4.5rem, 18vw, 9rem);
+    font-weight: 700;
+    line-height: .9;
+    letter-spacing: -.06em;
+    background: linear-gradient(100deg, var(--v), var(--c));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    letter-spacing: -.03em;
+  }
+  p { color: var(--muted); line-height: 1.6; }
+  a {
+    margin-top: .5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .9rem 1.6rem;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    color: var(--fg);
+    text-decoration: none;
+    font-weight: 500;
+    transition: border-color .2s, background .2s;
+  }
+  a:hover {
+    border-color: transparent;
+    background: linear-gradient(100deg, var(--v), var(--c));
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+  <main>
+    <p class="code" aria-hidden="true">404</p>
+    <h1>This route doesn't exist</h1>
+    <p>Looks like you wandered off the map — probably another broken Linux experiment. Head back to Ahnaf Abrar Musnad's portfolio.</p>
+    <a href="/">Back to NAAD. ↗</a>
+  </main>
+</body>
+</html>

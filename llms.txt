@@ -1,0 +1,38 @@
+# Ahnaf Abrar Musnad (NAAD)
+
+> Personal portfolio of Ahnaf Abrar Musnad (also known as Musnad / NAAD / ahnafmusnad) — a student, web & Python developer, and Arch Linux enthusiast based in Chattogram, Bangladesh.
+
+## Overview
+- **Full Name**: Ahnaf Abrar Musnad
+- **Handles / Brand**: NAAD, Musnad, `ahnafmusnad`, `itzmusnad`
+- **Location**: Chattogram, Bangladesh (GMT+6)
+- **Website**: https://itzmusnad.netlify.app/
+- **GitHub**: https://github.com/ahnafmusnad
+- **Instagram**: https://www.instagram.com/_.ahnaf_abrar._/
+- **Email**: ahnafabrarmusnad@gmail.com
+- **Experience**: 4+ years coding, 25+ Linux distributions explored (daily driver: Arch Linux)
+
+## Selected Projects
+- **Kobramusic**: A lightweight Python terminal-based music player built with Textual, libmpv, and yt-dlp. Plays local files and YouTube in the same queue with FTS5 search, synced lyrics (LRCLIB), album artwork, and a real-time audio visualiser.
+  - Repository: https://github.com/ahnafmusnad/kobramusic
+- **The Museum of Almost**: A five-wing virtual museum of documented historical near-misses, powered by a Django backend and a hand-built vanilla HTML/CSS/JS frontend.
+  - Live Site: https://museumofalmost.onrender.com/
+- **NAAD Vanilla Portfolio**: A zero-dependency personal portfolio built from scratch with raw HTML, CSS, and vanilla JavaScript featuring animated Canvas visuals, a custom SVG skills radar chart, and dark/light themes.
+  - Repository: https://github.com/ahnafmusnad/Portfolio
+
+## Technical Skills
+- **Web Development**: HTML, CSS, JavaScript (ES6+), React, Vue, Tailwind CSS, Responsive Design
+- **Python**: Core Python, Django, NumPy, Pandas, Matplotlib, Scripting & Automation
+- **Linux & Systems**: Arch Linux, NixOS, Bash, Systemd, Package Management, AUR, Shell Scripting, Vim, Nano, Tmux, SSH
+- **Version Control**: Git, GitHub, GitLab
+- **Currently Learning**: Penetration Testing, Linux Kernel Development, DevOps / Containers, AI Prompting
+
+## Education
+- **Government Muslim High School** (2020–2026) — Middle School / SSC, Chattogram
+- **West Nasirabad City Corporation Kindergarten School** (2017–2019) — Primary Education, Chattogram
+- **Cox's Bazar Collegiate and KG School** (2015–2016) — Primary Education, Cox's Bazar
+- **Chittagong Ideal School** (2013–2014) — Primary Education, Chattogram (earned 3 non-government scholarships)
+
+## Community & Interests
+- Active participant in the Arch Linux (AUR) and unofficial NixOS communities.
+- Off-screen interests: Minecraft, Fortnite, UFC, chess, Linux distro-hopping, and 300+ books, series, and anime.

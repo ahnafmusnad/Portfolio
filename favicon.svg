@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NAAD — Ahnaf Abrar Musnad">
+  <defs>
+    <linearGradient id="naad-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C5CFF"/>
+      <stop offset="100%" stop-color="#26D8E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="#05060B"/>
+  <rect x="28" y="28" width="456" height="456" rx="98" fill="url(#naad-grad)"/>
+  <polygon points="256,104 408,256 256,408 104,256" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linejoin="round"/>
+  <polygon points="256,192 320,256 256,320 192,256" fill="#FFFFFF"/>
+</svg>
