@@ -76,6 +76,14 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/writing.css">
 
+<!-- ══ THEME BEFORE FIRST PAINT (no dark flash for light-theme visitors) ══ -->
+<script>
+  try {
+    if (localStorage.getItem('av-theme-choice') === 'solar')
+      document.documentElement.setAttribute('data-theme', 'solar');
+  } catch (e) {}
+</script>
+
 <!-- ══ NO-JS CRAWLER & ACCESSIBILITY FALLBACK ══ -->
 <noscript>
   <style>
@@ -888,5 +896,16 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module" src="/public.js"></script>
+<script>
+  /* if the bundle never boots, the curtain must not trap the page */
+  setTimeout(function () {
+    var l = document.getElementById('loader');
+    if (l && !l.classList.contains('loader--done') &&
+        !document.body.classList.contains('loaded')) {
+      document.body.classList.add('loaded');
+      l.classList.add('loader--done');
+    }
+  }, 10000);
+</script>
 </body>
 </html>
