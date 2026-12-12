@@ -1149,8 +1149,8 @@
     position: relative;
     width: 100%;
     max-width: 340px;
-    /* the photo is a 3:4 portrait — the frame matches it so nothing is cut */
-    aspect-ratio: 3 / 4;
+    /* the frame matches the photo exactly (723×960) so nothing is cut */
+    aspect-ratio: 723 / 960;
     border-radius: var(--r-lg);
     overflow: hidden;
     margin-bottom: 2rem;
