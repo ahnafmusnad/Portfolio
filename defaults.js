@@ -4,8 +4,8 @@ const festival = {
   desc: 'A festival guide built around four rival houses. Students can explore competitions, find registration links and ask the organizing committee questions.',
   kpis: [['4', 'Houses'], ['2', 'Days'], ['Live', 'Q&A']],
   stack: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
-  img: 'images/project-collegefest.webp', imgW: 1200, imgH: 675,
-  imgAlt: 'A moonlit mountain castle flanked by house banners in the festival artwork',
+  img: 'images/project-collegefest-campus.webp', imgW: 515, imgH: 388,
+  imgAlt: 'Shaheed Minar on the Chittagong College campus',
   role: 'Web developer',
   repo: 'https://carnavaldacc.site/', repoLabel: 'Live site',
   source: 'https://github.com/ahnafmusnad/collegefest',
@@ -237,5 +237,9 @@ export function homeData(saved, root) {
     const heading = root.querySelector('#wkH')
     if (heading?.textContent.trim() === 'Three personal projects') heading.textContent = 'Projects I’ve built'
   }
+  // Update only the previous bundled cover, leaving custom Studio uploads intact.
+  data.cases = data.cases.map(item => item.img === 'images/project-collegefest.webp'
+    ? { ...item, img: festival.img, imgW: festival.imgW, imgH: festival.imgH, imgAlt: festival.imgAlt }
+    : item)
   return data
 }
