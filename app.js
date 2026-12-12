@@ -297,10 +297,7 @@ export function start(DATA) {
     let fieldVisible = true;
 
     function readPalette() {
-      /* the first aurora blob follows the user's accent; --accent-canvas is
-         resolved by the [data-accent] rule, so this is just a var read */
-      const acc = cssVar('--accent-canvas');
-      palette = [acc, cssVar('--c'), cssVar('--p'), cssVar('--a')];
+      palette = [cssVar('--v'), cssVar('--c'), cssVar('--p'), cssVar('--a')];
     }
 
     /* ── aurora ─────────────────────────────────────────────────────── */
@@ -857,6 +854,7 @@ export function start(DATA) {
 
       const apply = (name, announce) => {
         html.setAttribute('data-theme', name);
+        btn?.setAttribute('aria-label', name === 'solar' ? 'Switch to dark mode' : 'Switch to light mode');
         if (ico) ico.textContent = name === 'solar' ? '☀' : '☾';
         if (meta) meta.setAttribute('content', name === 'solar' ? '#F2EFE8' : '#05060B');
         try { localStorage.setItem(KEY, name); } catch (e) {}
@@ -882,37 +880,6 @@ export function start(DATA) {
 
       if (btn) btn.addEventListener('click', toggle);
       return toggle;
-    }
-
-    /* ── accent colour picker ────────────────────────────────────────── */
-    function accent() {
-      const KEY = 'av-accent';
-      const DEF = 'violet';
-      const ROWS = $$('.swatches');
-      if (!ROWS.length) return;
-
-      const apply = (name, announce) => {
-        html.setAttribute('data-accent', name);
-        try { localStorage.setItem(KEY, name); } catch (e) {}
-        ROWS.forEach(row => $$('.swatch', row).forEach(s =>
-          s.classList.toggle('on', s.dataset.accent === name)));
-        /* meta theme-color stays bg-toned — the address bar shouldn't
-           flash violet/cyan on every swatch hover */
-        Backdrop.retheme();
-        /* keep radio semantics truthful */
-        ROWS.forEach(row => $$('.swatch', row).forEach(s =>
-          s.setAttribute('aria-checked', String(s.dataset.accent === name))));
-        if (announce) toast(`Accent — ${name}`);
-      };
-
-      ROWS.forEach(row => row.addEventListener('click', e => {
-        const s = e.target.closest('.swatch');
-        if (s) apply(s.dataset.accent || DEF, true);
-      }));
-
-      let saved = null;
-      try { saved = localStorage.getItem(KEY); } catch (e) {}
-      apply(saved || DEF, false);
     }
 
     /* ── section rail + scroll progress ──────────────────────────────── */
@@ -997,7 +964,6 @@ export function start(DATA) {
 
     function init() {
       nav(); menu(); rail(); clocks(); ticker(); year();
-      accent();
       return theme();
     }
     return { init };
@@ -1158,8 +1124,7 @@ export function start(DATA) {
      ══════════════════════════════════════════════════════════════════════ */
 
   /* ── Skills radar ────────────────────────────────────────────────────
-     The polygon tweens between disciplines and re-points --accent, which
-     every glow, underline and focus ring downstream inherits.            */
+     Keep discipline colors local to the skills section. */
   const Skills = (() => {
     const CX = 230, CY = 200, R = 142;
 
@@ -1327,9 +1292,7 @@ export function start(DATA) {
 
 
         $$('.stab', tabsWrap).forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
-        /* inline --accent overrides the picker's [data-accent] rule while a
-           tab is hovered/selected — restoring '' hands control back to it */
-        html.style.setProperty('--accent', set.accent);
+        $('#skills').style.setProperty('--accent', set.accent);
         buildNodes(set);
         current = set.axes.map(() => 0);
         paint();
@@ -1349,20 +1312,14 @@ export function start(DATA) {
         $$('.stab', tabsWrap)[next].focus();
       });
 
-      /* restore the tab's accent when the pointer leaves the list,
-         then hand --accent back to the user's chosen colour       */
       tabsWrap.addEventListener('pointerleave', () => {
         if (!COARSE) tweenTo(sets[active].axes.map(a => a[1]));
-        html.style.removeProperty('--accent');
+        $('#skills').style.removeProperty('--accent');
       });
 
       buildNodes(sets[0]);
       paint();
       renderChips(sets[0]);
-      /* no inline --accent at boot — leave it to [data-accent]. The radar
-         still highlights the hovered tab via select(); the picker owns it
-         before and after. */
-
       /* animate in when the section arrives */
       Reveal.onEnter($('#skills'), () => tweenTo(sets[active].axes.map(a => a[1])));
     }

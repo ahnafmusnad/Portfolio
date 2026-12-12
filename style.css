@@ -32,11 +32,7 @@
     --a: #FFC46B;   /* amber  */
     --ok: #3DDC97;  /* live   */
 
-    /* --accent is re-pointed at runtime by the skills section AND the
-       colour picker (data-accent). --accent-canvas keeps the aurora in
-       sync without touching the token values. */
-    --accent:        var(--v);
-    --accent-canvas: var(--v);
+    --accent: var(--v);
 
     /* ─ derived surfaces (color-mix keeps both themes honest) ─ */
     --line:    color-mix(in oklab, var(--fg) 11%, transparent);
@@ -96,43 +92,6 @@
     --glass-2: color-mix(in oklab, #fff 68%, transparent);
     --shadow:  0 30px 70px -34px rgb(20 18 40 / .35);
     --panel:   color-mix(in oklab, #fff 60%, transparent);
-  }
-
-  /* ─ accent picker: re-point --accent, the aurora never reads --c/--p/--a
-       directly, it flattens via --accent-canvas, so one var covers both. ─ */
-  [data-accent="cyan"]   { --accent: var(--c); --accent-canvas: var(--c); }
-  [data-accent="rose"]   { --accent: var(--p); --accent-canvas: var(--p); }
-  [data-accent="amber"]  { --accent: var(--a); --accent-canvas: var(--a); }
-  [data-accent="green"]  { --accent: var(--ok); --accent-canvas: var(--ok); }
-  [data-accent="violet"] { --accent: var(--v); --accent-canvas: var(--v); }
-
-  .swatches {
-    position: relative;
-    display: flex;
-    gap: .4rem;
-    align-items: center;
-  }
-  .swatch {
-    width: 20px; height: 20px;   /* 20px + outline = 24px, still compact but
-                                    easier to hit on touch than 18px */
-    border-radius: 50%;
-    /* ring separator so the chip reads on any page background */
-    box-shadow: 0 0 0 1.5px var(--line);
-    transition: transform var(--d-1) var(--e-back), box-shadow var(--d-1);
-  }
-  .swatch:hover { transform: scale(1.18); }
-  .swatch:active { transform: scale(.92); }
-  .swatch.on {
-    box-shadow:
-      0 0 0 2px var(--bg),
-      0 0 0 3.5px var(--accent);
-    transform: scale(1.08);
-  }
-  [data-theme="solar"] .swatch.on {
-    /* gap ring disappears on light bg; double up the accent ring */
-    box-shadow:
-      0 0 0 2px var(--bg),
-      0 0 0 4px   var(--accent);
   }
 }
 
@@ -2222,8 +2181,6 @@
     .nav__links { display: none; }
     .burger { display: grid; place-items: center; }
     .nav__cta { display: none; }
-    /* nav swatches hand over to the menu swatches on small screens */
-    .nav__act .swatches { display: none; }
     .menu__foot { flex-direction: column; align-items: flex-start; gap: .9rem; }
 
     .hero__grid   { grid-template-columns: 1fr; }
