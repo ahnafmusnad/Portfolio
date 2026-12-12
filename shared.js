@@ -67,10 +67,10 @@ export function restoreProfile(root, original) {
 
 // The bundled silhouettes are retired, but saved snapshots still point at
 // them — repoint any saved profile photo at the current one.
-export const PORTRAIT_SRC = 'images/ahnaf-abrar-musnad-about-portrait.webp'
+export const PORTRAIT_SRC = 'images/ahnaf-abrar-musnad-about-full.webp'
 export const PORTRAIT_ALT =
   'Ahnaf Abrar Musnad speaking at a podium with a microphone'
-const LEGACY_PORTRAIT = /ahnaf-abrar-musnad-(dark|light|about|about-full)\.webp/
+const LEGACY_PORTRAIT = /ahnaf-abrar-musnad-(dark|light|about|about-portrait|about-full)\.webp/
 
 export function refreshPortrait(root) {
   root.querySelectorAll('.about__photo img').forEach((img) => {
@@ -78,7 +78,7 @@ export function refreshPortrait(root) {
     img.setAttribute('src', PORTRAIT_SRC)
     img.setAttribute('alt', PORTRAIT_ALT)
     img.setAttribute('width', '723')
-    img.setAttribute('height', '964')
+    img.setAttribute('height', '960')
   })
 }
 
