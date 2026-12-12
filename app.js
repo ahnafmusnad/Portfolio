@@ -169,9 +169,9 @@ export function start(DATA) {
 
   /* ════════════════════════════════════════════════════════════════════════
      03 · LOADER
-     Name types in, a fake-but-honest progress bar fills, six curtains lift.
-     Resolves as soon as `window.load` fires or after a hard 2.6s ceiling —
-     a loader that outstays its welcome is just a slow site with a costume.
+     The wordmark writes itself stroke by stroke while the counter runs, then
+     dissolves as theme-coloured stripes sweep the page. Ported from the
+     earlier Muzie site; colours come from the live theme tokens.
      ══════════════════════════════════════════════════════════════════════ */
 
   const Loader = (() => {
@@ -293,10 +293,15 @@ export function start(DATA) {
       });
     }
 
-    /* ── stripes cover the screen, the site is revealed behind them, then
-       the finished word flies across and shrinks into the nav brand ── */
+    /* ── the word dissolves, stripes cover the screen, the site is
+       revealed behind them, then the stripes sweep away ── */
     function exit() {
       if (meta) meta.style.opacity = '0';
+      if (word) {
+        animate(word, [{ opacity: 1 }, { opacity: 0 }],
+          { duration: 360, easing: 'ease-out', fill: 'forwards' });
+      }
+
       const stripes = curt ? $$('i', curt) : [];
       stripes.forEach((s, i) => animate(s,
         [{ transform: 'translateY(101%)' }, { transform: 'translateY(0)' }],
@@ -309,44 +314,16 @@ export function start(DATA) {
         stripes.forEach((s, i) => animate(s,
           [{ transform: 'translateY(0)' }, { transform: 'translateY(-101%)' }],
           { duration: 500, delay: (stripes.length - 1 - i) * 25, easing: EASE, fill: 'forwards' }));
-        fly();
+        /* drop the curtain once the last stripe has cleared */
+        setTimeout(() => {
+          if (root) root.classList.add('loader--done');
+        }, 500 + (stripes.length - 1) * 25 + 80);
       }, cover);
 
-      /* second net: if the fly never reports back, drop the curtain anyway */
-      setTimeout(() => { if (root && !root.classList.contains('loader--done')) bail(); }, cover + 2400);
-    }
-
-    function fly() {
-      const brand = $('.brand');
-      if (!word || !brand) { bail(); return; }
-
-      const from = word.getBoundingClientRect();
-      const to = brand.getBoundingClientRect();
-      if (!from.width || !to.width) { bail(); return; }
-
-      const scale = to.width / from.width;
-      const dx = to.left - from.left;
-      const dy = to.top + (to.height - from.height * scale) / 2 - from.top;
-
-      /* pin to pixel coordinates so the scale grows from the top-left corner */
-      Object.assign(word.style, {
-        left: from.left + 'px',
-        top: from.top + 'px',
-        width: from.width + 'px',
-        transform: 'none',
-        transformOrigin: '0 0',
-      });
-
-      const flight = animate(word, [
-        { transform: 'translate(0, 0) scale(1)' },
-        { transform: `translate(${from.width * -.02}px, ${from.height * -.02}px) scale(1.04)`, offset: .22 },
-        { transform: `translate(${dx}px, ${dy}px) scale(${scale})` },
-      ], { duration: 1000, delay: 50, easing: EASE, fill: 'forwards' });
-
-      if (!flight) { bail(); return; }
-      const land = () => { if (root) root.classList.add('loader--done'); };
-      flight.onfinish = land;
-      flight.oncancel = land;
+      /* fail-safe: never leave the page under a curtain */
+      setTimeout(() => {
+        if (root && !root.classList.contains('loader--done')) bail();
+      }, cover + 2400);
     }
 
     function run() {
