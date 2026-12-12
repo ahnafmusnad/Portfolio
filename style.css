@@ -429,6 +429,8 @@
   body.cur-hover .cur__lbl  { opacity: 1; }
   body.cur-view  .cur__ring { width: 108px; height: 108px; }
   body.cur-down  .cur__ring { width: 28px; height: 28px; }
+  /* the ring sits above the loader — keep it out of the intro */
+  body:not(.loaded) .cur { opacity: 0; }
 
   /* ─ scroll progress ─ */
   .prog {
@@ -633,7 +635,8 @@
     overflow: hidden;
     pointer-events: auto;
   }
-  html:not(.js) .loader,
+  /* the curtain is painted from the first frame — it must never wait for JS,
+     otherwise the hero flashes in before the intro starts */
   .loader--done { display: none; }
 
   .loader__bg {
