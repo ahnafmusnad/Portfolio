@@ -73,7 +73,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/writing.css">
 
 <!-- ══ NO-JS CRAWLER & ACCESSIBILITY FALLBACK ══ -->
 <noscript>
@@ -331,7 +332,7 @@
   </a>
   <nav class="nav__links" aria-label="Primary">
     <a href="#about">About</a><a href="#journey">Journey</a><a href="#skills">Skills</a>
-    <a href="#work">Work</a><a href="#community">Community</a><a href="#contact">Contact</a>
+    <a href="#work">Work</a><a href="#community">Community</a><a href="/blogs">Blogs</a><a href="#contact">Contact</a>
   </nav>
   <div class="nav__act">
     <div class="swatches" role="radiogroup" aria-label="Accent colour">
@@ -357,7 +358,8 @@
   <a href="#work" style="--i:3"><i>04</i>Work</a>
   <a href="#interests" style="--i:4"><i>05</i>Interests</a>
   <a href="#community" style="--i:5"><i>06</i>Community</a>
-  <a href="#contact" style="--i:6"><i>07</i>Contact</a>
+  <a href="/blogs" style="--i:6"><i>07</i>Blogs</a>
+  <a href="#contact" style="--i:7"><i>08</i>Contact</a>
   <div class="menu__foot" style="--i:7">
     <div class="swatches" role="radiogroup" aria-label="Accent colour">
       <button class="swatch on" data-accent="violet" style="background:#7C5CFF" role="radio" aria-checked="true" aria-label="Violet accent"></button>
@@ -809,6 +811,12 @@
   </div>
 </section>
 
+<section class="sect wrap" id="blogs" aria-labelledby="blogsH">
+  <div class="sect-head"><div class="t"><p class="eyebrow">Blogs</p>
+    <h2 id="blogsH">Latest writing</h2></div><a class="btn" href="/blogs">All posts ↗</a></div>
+  <div class="post-grid" id="latest">No posts published yet.</div>
+</section>
+
 <!-- ══ 12 · CONTACT ══ -->
 <section class="sect wrap contact" id="contact" aria-labelledby="ctH">
   <div class="sect-head">
@@ -872,6 +880,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js" defer></script>
+<script type="module" src="/public.js"></script>
 </body>
 </html>

@@ -1,0 +1,36 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "npm run build && node serve.mjs",
+    "test": "node test-permissions.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahnafmusnad/Portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ahnafmusnad/Portfolio/issues"
+  },
+  "homepage": "https://github.com/ahnafmusnad/Portfolio#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/extension-image": "^3.35.2",
+    "@tiptap/extension-table": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "dompurify": "^3.5.1",
+    "esbuild": "^0.28.2",
+    "grapesjs": "^0.23.9",
+    "grapesjs-blocks-basic": "^1.0.2"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
+  }
+}
