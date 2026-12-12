@@ -622,10 +622,10 @@
   .menu a:hover { color: var(--accent); }
   .menu__foot { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-top: 2.5rem; }
 
-  /* ─ loader: the wordmark writes itself, then flies into the brand ─
+  /* ─ loader: the wordmark writes itself, then dissolves under stripes ─
      Sequence ported from the original Muzie site: strokes are drawn into a
-     mask that reveals a filled outline, a counter runs underneath, then
-     theme-coloured stripes sweep up and the word flies into the nav. */
+     mask that reveals a filled outline, a counter runs underneath, the word
+     fades away and theme-coloured stripes sweep across the page. */
   .loader {
     position: fixed;
     inset: 0;
@@ -667,7 +667,7 @@
     transform: translate(-50%, -54%);
     transform-origin: 0 0;
     color: var(--fg);
-    will-change: transform;
+    will-change: opacity;
   }
   .loader__word svg { display: block; width: 100%; height: auto; overflow: visible; }
 
