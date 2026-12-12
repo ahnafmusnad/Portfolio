@@ -55,5 +55,7 @@ export function replaceHome(html) {
   range.deleteContents()
   const fragment = range.createContextualFragment(cleanPage(html))
   removeLegacyPalette(fragment)
+  // Earlier Studio snapshots hide the portrait until a scroll reveal fires.
+  fragment.querySelector('.about__photo')?.removeAttribute('data-reveal')
   range.insertNode(fragment)
 }
