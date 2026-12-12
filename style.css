@@ -622,144 +622,101 @@
   .menu a:hover { color: var(--accent); }
   .menu__foot { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-top: 2.5rem; }
 
-  /* ─ loader: brand mark pulses, bar fills, curtains lift ─ */
+  /* ─ loader: the wordmark writes itself, then flies into the brand ─
+     Sequence ported from the original Muzie site: strokes are drawn into a
+     mask that reveals a filled outline, a counter runs underneath, then
+     theme-coloured stripes sweep up and the word flies into the nav. */
   .loader {
     position: fixed;
     inset: 0;
     z-index: 9500;
-    display: grid;
-    place-items: center;
     overflow: hidden;
+    pointer-events: auto;
+  }
+  html:not(.js) .loader,
+  .loader--done { display: none; }
+
+  .loader__bg {
+    position: absolute;
+    inset: 0;
     background: var(--bg);
+    transition: opacity .2s linear;
   }
-  .loader__inner {
-    width: min(560px, 88vw);
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.1rem;
-    z-index: 2;
-  }
-  .loader__mark {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 60px;
-    height: 60px;
-    margin-bottom: .2rem;
-  }
-  .loader__mark-ring {
+  .loader__stripes {
     position: absolute;
     inset: 0;
-    border: 1.5px solid var(--line);
-    border-top-color: var(--accent);
-    border-radius: 50%;
-    animation: spin 1.8s linear infinite;
+    display: flex;
   }
-  .loader__mark-icon {
-    font-size: 1.8rem;
-    background: linear-gradient(135deg, var(--v), var(--c));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: pulse 2s ease-in-out infinite;
+  .loader__stripes i {
+    flex: 1;
+    transform: translateY(101%);
+    will-change: transform;
   }
+  .loader__stripes i:nth-child(1) { background: var(--v); }
+  .loader__stripes i:nth-child(2) { background: var(--c); }
+  .loader__stripes i:nth-child(3) { background: var(--p); }
+  .loader__stripes i:nth-child(4) { background: var(--a); }
+  .loader__stripes i:nth-child(5) { background: var(--ok); }
+  .loader__stripes i:nth-child(6) { background: var(--accent); }
+
   .loader__word {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.35em;
-    font-family: var(--f-display);
-    font-weight: 700;
-    font-size: clamp(1.4rem, 5vw, 3.2rem);
-    line-height: 1.1;
-    letter-spacing: -.04em;
-    max-width: 100%;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: min(86vw, 1100px);
+    transform: translate(-50%, -54%);
+    transform-origin: 0 0;
+    color: var(--fg);
+    will-change: transform;
   }
-  .loader__word-wrap {
-    display: inline-flex;
-    white-space: nowrap;
-  }
-  .loader__word-wrap .ch {
-    display: inline-block;
-    opacity: 0;
-    transform: translateY(100%) scale(0.9);
-    animation: ldrIn var(--d-3) var(--e-back) forwards;
-    animation-delay: calc(var(--i) * 40ms + 80ms);
-  }
-  @keyframes ldrIn { to { opacity: 1; transform: none; } }
+  .loader__word svg { display: block; width: 100%; height: auto; overflow: visible; }
 
-  .loader__sub {
-    font-family: var(--f-mono);
-    font-size: clamp(.68rem, 2vw, .82rem);
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--muted);
-    opacity: 0;
-    animation: ldrFade 0.6s var(--e-out) forwards 0.4s;
-  }
-  @keyframes ldrFade { to { opacity: 1; } }
-
-  .loader__bar {
-    position: relative;
-    width: 100%;
-    height: 3px;
-    margin-top: .4rem;
-    overflow: hidden;
-    border-radius: 99px;
-    background: var(--line);
-  }
-  .loader__bar i {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, var(--v), var(--c), var(--p), var(--a));
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    border-radius: 99px;
-    box-shadow: 0 0 12px var(--accent);
-  }
   .loader__meta {
-    width: 100%;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: clamp(16px, 3vw, 30px);
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0 clamp(16px, 3vw, 36px);
     font-family: var(--f-mono);
     font-size: var(--t-xs);
     letter-spacing: .14em;
     text-transform: uppercase;
     color: var(--muted);
+    transition: opacity .3s linear;
   }
-  .loader__status {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-  }
-  .loader__pct {
-    font-weight: 600;
-    color: var(--accent);
+  .loader__count {
+    color: var(--fg);
     font-variant-numeric: tabular-nums;
   }
-  .loader__curtains {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    pointer-events: none;
-    z-index: 1;
+  .loader__roles {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .loader__curtains i { background: var(--bg); transform-origin: 50% 100%; }
-
-  body.loaded .loader { pointer-events: none; visibility: hidden; transition: visibility 0s 1.2s; }
-  body.loaded .loader__inner {
-    opacity: 0;
-    transform: translateY(-24px) scale(0.98);
-    transition: opacity var(--d-2), transform var(--d-3) var(--e-out);
+  .loader__skip {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    cursor: pointer;
+    opacity: .55;
+    transition: opacity .2s var(--e-out);
   }
-  body.loaded .loader__curtains i {
-    transform: scaleY(0);
-    transition: transform 0.8s var(--e-io);
-    transition-delay: calc(var(--i) * 50ms);
+  .loader__skip { flex: none; white-space: nowrap; }
+  .loader__skip:hover,
+  .loader__skip:focus-visible { opacity: 1; }
+  .loader__skip:disabled { cursor: default; }
+  /* phones: the counter and skip matter, the role list is decoration */
+  @media (max-width: 560px) {
+    .loader__roles { display: none; }
   }
 
   /* ─ case-study modal ─ */

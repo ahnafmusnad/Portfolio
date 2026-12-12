@@ -26,6 +26,8 @@
    · `prefers-reduced-motion` short-circuits every non-essential system
    ══════════════════════════════════════════════════════════════════════════ */
 
+import { MUZIE } from './muzie-mark.js'
+
 export function start(DATA) {
   'use strict';
 
@@ -173,104 +175,204 @@ export function start(DATA) {
      ══════════════════════════════════════════════════════════════════════ */
 
   const Loader = (() => {
-    const root  = $('#loader');
-    const word  = $('#ldrWord');
-    const bar   = $('#ldrBar');
-    const pct   = $('#ldrPct');
-    const curt  = $('#curtains');
-    let done = false;
-    const callbacks = [];
+    const root = $('#loader');
+    const word = $('#ldrWord');
+    const bg   = $('#ldrBg');
+    const meta = $('#ldrMeta');
+    const pct  = $('#ldrPct');
+    const curt = $('#curtains');
+    const skip = $('#ldrSkip');
 
-    function build() {
-      if (!word) return;
-      word.innerHTML = '';
-      const text = 'AHNAF ABRAR MUSNAD';
-      let globalIndex = 0;
-      text.split(' ').forEach((w) => {
-        const wSpan = el('span', 'loader__word-wrap');
-        Array.from(w).forEach((ch) => {
-          const s = el('span', 'ch', ch);
-          s.style.setProperty('--i', globalIndex++);
-          wSpan.appendChild(s);
-        });
-        word.appendChild(wSpan);
+    const EASE = 'cubic-bezier(.76,0,.24,1)';
+    const STRIPES = 6;
+
+    let done = false;
+    let skipped = false;
+    let started = 0;
+    let stopTick = null;
+    const callbacks = [];
+    const marks = [];
+
+    let shownPct = -1;
+    const setPct = n => {
+      const v = clamp(Math.round(n), 0, 100);
+      if (v === shownPct) return;
+      shownPct = v;
+      if (pct) pct.textContent = String(v).padStart(3, '0') + '%';
+    };
+    const animate = (node, frames, opts) => {
+      try { return node.animate(frames, opts); } catch (e) { return null; }
+    };
+
+    /* reveals start the moment the site is uncovered, never before */
+    function reveal() {
+      if (body.classList.contains('loaded')) return;
+      body.classList.add('loaded');
+      html.setAttribute('data-ready', '');
+      if (root) root.setAttribute('aria-hidden', 'true');
+      callbacks.forEach(fn => {
+        try { fn(); } catch (e) { console.warn('Loader callback:', e); }
       });
-      if (curt) {
-        curt.innerHTML = '';
-        for (let i = 0; i < 6; i++) {
-          const c = el('i');
-          c.style.setProperty('--i', i);
-          curt.appendChild(c);
-        }
-      }
     }
 
-    function finish(immediate) {
-      if (done) return;
-      done = true;
-      try { sessionStorage.setItem('naad-seen', '1'); } catch (e) {}
-      if (pct) pct.textContent = '100%';
-      if (bar) bar.style.transform = 'scaleX(1)';
-      const reveal = () => {
-        body.classList.add('loaded');
-        html.setAttribute('data-ready', '');
-        if (root) root.setAttribute('aria-hidden', 'true');
-        callbacks.forEach(fn => fn());
-      };
-      if (immediate) reveal();
-      else setTimeout(reveal, REDUCE ? 40 : 180);
+    /* fail open — a stuck intro must never leave the page under a curtain */
+    function bail() {
+      if (stopTick) { stopTick(); stopTick = null; }
+      if (root) root.classList.add('loader--done');
+      reveal();
+    }
+
+    /* ── the wordmark: a filled outline revealed through a mask of the ten
+       hand-drawn centre-line strokes, so it can be "written" ── */
+    function buildWord() {
+      const svg = svgEl('svg', { viewBox: MUZIE.viewBox, role: 'img', 'aria-label': 'Muzie' });
+      const defs = svgEl('defs');
+      const mask = svgEl('mask', {
+        id: 'ldrMask', maskUnits: 'userSpaceOnUse',
+        x: -50, y: 0, width: 800, height: 420,
+      });
+      MUZIE.strokes.forEach(d => {
+        const p = svgEl('path', {
+          d,
+          fill: 'none',
+          stroke: '#fff',
+          'stroke-width': 50,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+        });
+        mask.appendChild(p);
+        marks.push(p);
+      });
+      defs.appendChild(mask);
+      svg.appendChild(defs);
+      svg.appendChild(svgEl('path', { d: MUZIE.fill, fill: 'currentColor', mask: 'url(#ldrMask)' }));
+      word.innerHTML = '';
+      word.appendChild(svg);
+    }
+
+    function buildStripes() {
+      curt.innerHTML = '';
+      for (let i = 0; i < STRIPES; i++) curt.appendChild(el('i'));
+    }
+
+    /* ── write the word, then hand over to the exit ── */
+    function draw() {
+      const lens = marks.map(p => p.getTotalLength());
+      marks.forEach((p, i) => {
+        p.style.strokeDasharray = lens[i] + 1;
+        p.style.strokeDashoffset = lens[i] + 1;
+      });
+
+      /* 1.5 SVG units per ms — the whole intro lands around 3–4 seconds */
+      const SPEED = 1.5;
+      const sched = [];
+      let t = 100;
+      lens.forEach((L, i) => {
+        const dur = Math.max(75, L / SPEED);
+        sched.push([t, dur]);
+        t += dur + (i === lens.length - 2 ? 55 : 24);
+      });
+      const total = t;
+      const ease = x => (x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+      const soft = x => .15 * x + .85 * ease(x);
+
+      stopTick = Loop.add((dt, now) => {
+        if (!started) started = now;
+        const at = skipped ? total : now - started;
+        marks.forEach((p, i) => {
+          const [s, d] = sched[i];
+          const k = clamp((at - s) / d);
+          p.style.strokeDashoffset = (lens[i] + 1) * (1 - soft(k));
+        });
+        setPct((at / total) * 100);
+        if (at < total) return;
+        stopTick();
+        stopTick = null;
+        done = true;
+        setTimeout(exit, skipped ? 35 : 140);
+      });
+    }
+
+    /* ── stripes cover the screen, the site is revealed behind them, then
+       the finished word flies across and shrinks into the nav brand ── */
+    function exit() {
+      if (meta) meta.style.opacity = '0';
+      const stripes = curt ? $$('i', curt) : [];
+      stripes.forEach((s, i) => animate(s,
+        [{ transform: 'translateY(101%)' }, { transform: 'translateY(0)' }],
+        { duration: 420, delay: i * 30, easing: EASE, fill: 'forwards' }));
+
+      const cover = 420 + stripes.length * 30;
+      setTimeout(() => {
+        if (bg) bg.style.opacity = '0';
+        reveal();
+        stripes.forEach((s, i) => animate(s,
+          [{ transform: 'translateY(0)' }, { transform: 'translateY(-101%)' }],
+          { duration: 500, delay: (stripes.length - 1 - i) * 25, easing: EASE, fill: 'forwards' }));
+        fly();
+      }, cover);
+
+      /* second net: if the fly never reports back, drop the curtain anyway */
+      setTimeout(() => { if (root && !root.classList.contains('loader--done')) bail(); }, cover + 2400);
+    }
+
+    function fly() {
+      const brand = $('.brand');
+      if (!word || !brand) { bail(); return; }
+
+      const from = word.getBoundingClientRect();
+      const to = brand.getBoundingClientRect();
+      if (!from.width || !to.width) { bail(); return; }
+
+      const scale = to.width / from.width;
+      const dx = to.left - from.left;
+      const dy = to.top + (to.height - from.height * scale) / 2 - from.top;
+
+      /* pin to pixel coordinates so the scale grows from the top-left corner */
+      Object.assign(word.style, {
+        left: from.left + 'px',
+        top: from.top + 'px',
+        width: from.width + 'px',
+        transform: 'none',
+        transformOrigin: '0 0',
+      });
+
+      const flight = animate(word, [
+        { transform: 'translate(0, 0) scale(1)' },
+        { transform: `translate(${from.width * -.02}px, ${from.height * -.02}px) scale(1.04)`, offset: .22 },
+        { transform: `translate(${dx}px, ${dy}px) scale(${scale})` },
+      ], { duration: 1000, delay: 50, easing: EASE, fill: 'forwards' });
+
+      if (!flight) { bail(); return; }
+      const land = () => { if (root) root.classList.add('loader--done'); };
+      flight.onfinish = land;
+      flight.oncancel = land;
     }
 
     function run() {
-      let seen = false;
-      try { seen = sessionStorage.getItem('naad-seen') === '1'; } catch (e) {}
-      if (REDUCE || seen) {
-        finish(true);
-        return;
+      /* the intro plays on every load, exactly like the original site —
+         skip stays available and reduced motion goes straight to the page.
+         It also stays out of the Studio's preview iframe. */
+      if (!root || !word || !curt || REDUCE || window.parent !== window) { bail(); return; }
+
+      try {
+        buildWord();
+        buildStripes();
+        if (skip) skip.addEventListener('click', () => {
+          skipped = true;
+          skip.disabled = true;
+        });
+        draw();
+      } catch (e) {
+        console.warn('Loader skipped:', e);
+        bail();
       }
-
-      build();
-
-      let p = 0;
-      let pageLoaded = doc.readyState === 'complete';
-      if (!pageLoaded) {
-        addEventListener('load', () => { pageLoaded = true; }, { once: true });
-        setTimeout(() => { pageLoaded = true; }, 1400);
-      }
-
-      const minDuration = 500;
-      const startTime = performance.now();
-
-      /* an rAF-throttled tab (background, some Android power-savers) can
-         starve the loop — the loader would sit at 90% forever and its
-         fullscreen div would eat every tap. Fail open instead:        */
-      const failsafe = setTimeout(() => { stop(); finish(false); }, 2200);
-
-      const stop = Loop.add((dt, now) => {
-        const elapsed = now - startTime;
-        const timeProgress = Math.min(1, elapsed / minDuration);
-
-        let targetProgress = timeProgress * 100;
-        if (!pageLoaded && targetProgress > 90) {
-          targetProgress = 90;
-        } else if (pageLoaded && timeProgress >= 1) {
-          targetProgress = 100;
-        }
-
-        p += (targetProgress - p) * Math.min(1, (dt / 16.7) * 0.22);
-
-        if (bar) bar.style.transform = `scaleX(${round(clamp(p / 100), 4)})`;
-        if (pct) pct.textContent = `${Math.min(100, Math.floor(p))}%`;
-
-        if (p >= 99 && elapsed >= minDuration && pageLoaded) {
-          clearTimeout(failsafe);
-          stop();
-          finish(false);
-        }
-      });
     }
 
-    return { run, onDone(fn) { done ? fn() : callbacks.push(fn); } };
+    return {
+      run,
+      onDone(fn) { body.classList.contains('loaded') ? fn() : callbacks.push(fn); },
+    };
   })();
 
   /* ════════════════════════════════════════════════════════════════════════
