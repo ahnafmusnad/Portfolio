@@ -1,14 +1,10 @@
 import { createClient } from '@supabase/supabase-js'
-import { url, key, escape as e, pathFor, cleanPost, cleanPage } from './shared'
-import defaults from './defaults'
+import { url, key, escape as e, pathFor, cleanPost } from './shared'
+import { sectionEditor } from './sections'
 import { Editor } from '@tiptap/core'
 import StarterKit from '@tiptap/starter-kit'
 import Image from '@tiptap/extension-image'
 import { TableKit } from '@tiptap/extension-table'
-import grapesjs from 'grapesjs'
-import basic from 'grapesjs-blocks-basic'
-import 'grapesjs/dist/css/grapes.min.css'
-
 const db = createClient(url, key)
 const files = db.storage.from('studio')
 const $ = (s) => document.querySelector(s),
@@ -355,184 +351,6 @@ function postEditor(doc, changed) {
     destroy: () => editor.destroy(),
   }
 }
-// The animated sections are rendered from arrays at page startup, not from
-// their static fallback markup. Keep those fields editable separately.
-function collections(data, changed) {
-  const pop = modal('Animated content')
-  const names = {
-    cases: 'Projects',
-    journey: 'Education',
-    skills: 'Skills',
-    stackA: 'Toolkit · first row',
-    stackB: 'Toolkit · second row',
-    ticker: 'Ticker',
-    rail: 'Section navigation',
-    t: 'Title',
-    s: 'Subtitle',
-    d: 'Description',
-    yr: 'Years',
-    img: 'Image',
-    pct: 'Percent',
-  }
-  function draw(parent, obj, k, level = 0) {
-    const val = obj[k],
-      label = names[k] || k
-    if (typeof val !== 'object') {
-      const field = document.createElement('label')
-      field.textContent = label
-      const input = document.createElement(
-        typeof val === 'string' && val.length > 80 ? 'textarea' : 'input',
-      )
-      input.value = val
-      if (typeof val === 'number') input.type = 'number'
-      input.oninput = () => {
-        obj[k] = typeof val === 'number' ? Number(input.value) : input.value
-        changed()
-      }
-      field.append(input)
-      parent.append(field)
-      if (k === 'img')
-        button(
-          'Choose image',
-          () => {
-            const picker = document.createElement('input')
-            picker.type = 'file'
-            picker.accept = 'image/*'
-            picker.onchange = async () => {
-              input.value = await upload(picker.files[0])
-              input.oninput()
-            }
-            picker.click()
-          },
-          field,
-        )
-      return
-    }
-    const group = document.createElement('details'),
-      summary = document.createElement('summary')
-    group.append(summary)
-    parent.append(group)
-    summary.textContent =
-      level === 1 ? val.title || val.name || val.t || val.join(' · ') : label
-    function render() {
-      group.replaceChildren(summary)
-      const array = Array.isArray(val) && (level === 0 || typeof k === 'string')
-      Object.keys(val).forEach((key) => {
-        const item = document.createElement('div')
-        group.append(item)
-        draw(item, val, key, level + 1)
-        if (!array) return
-        const i = Number(key),
-          update = () => {
-            render()
-            changed()
-          }
-        if (i)
-          button(
-            '↑',
-            () => {
-              val.splice(i - 1, 0, ...val.splice(i, 1))
-              update()
-            },
-            item,
-          )
-        button(
-          'Duplicate',
-          () => {
-            val.splice(i + 1, 0, structuredClone(val[i]))
-            update()
-          },
-          item,
-        )
-        if (val.length > 1)
-          button(
-            'Remove',
-            () => {
-              val.splice(i, 1)
-              update()
-            },
-            item,
-          )
-      })
-    }
-    render()
-  }
-  Object.keys(data).forEach((k) => draw(pop, data, k))
-}
-async function builder(doc, changed) {
-  const home = doc.kind === 'home'
-  let html = doc.content.html
-  if (!html && home) {
-    const r = await fetch('/')
-    const text = await r.text()
-    if (!r.ok || !text.includes('<header class="nav"'))
-      throw Error('Could not load the homepage template. Reload to retry.')
-    html = text.slice(
-      text.indexOf('<header class="nav"'),
-      text.indexOf('</footer>') + 9,
-    )
-  }
-  const data = home ? doc.content.data || structuredClone(defaults) : undefined
-  const editor = grapesjs.init({
-    container: '#canvas',
-    height: '100%',
-    storageManager: false,
-    fromElement: false,
-    components: cleanPage(
-      html ||
-        '<section style="padding:48px"><h1>New page</h1><p>Double-click to start editing.</p></section>',
-    ),
-    style: doc.content.css || '',
-    canvas: { styles: ['/style.css', '/writing.css', '/canvas.css'] },
-    plugins: [basic],
-    pluginsOpts: {
-      [basic]: {
-        blocks: [
-          'column1',
-          'column2',
-          'column3',
-          'column3-7',
-          'text',
-          'link',
-          'image',
-          'text-section',
-        ],
-      },
-    },
-    assetManager: {
-      uploadFile: async (event) => {
-        const file = (event.dataTransfer || event.target).files[0]
-        if (file) editor.AssetManager.add({ src: await upload(file) })
-      },
-      embedAsBase64: false,
-    },
-  })
-  editor.Panels.removeButton('options', 'export-template')
-  editor.on('load', () => {
-    editor.Panels.getButton('views', 'open-blocks')?.set('active', true)
-    editor.on('update', changed)
-  })
-  if (home)
-    button('Animated content', () => collections(data, changed), $('#extras'))
-  button(
-    'Media',
-    () =>
-      library((src) => {
-        const node = editor.getSelected()
-        if (node?.is('image')) node.addAttributes({ src })
-        else editor.addComponents({ type: 'image', src })
-      }),
-    $('#extras'),
-  )
-  return {
-    capture: () => ({
-      html: cleanPage(editor.getHtml()),
-      css: editor.getCss(),
-      data,
-    }),
-    destroy: () => editor.destroy(),
-  }
-}
 const slugify = (title) =>
   title
     .normalize('NFKD')
@@ -548,7 +366,7 @@ async function edit(doc) {
     doc.summary = 'Personal portfolio of Ahnaf Abrar Musnad.'
   }
   root.innerHTML = `<header><button id="back">← Content</button><span id="state">${doc.updated_at ? 'Saved' : 'New draft'}</span><button id="history">History</button><button id="save">Save draft</button><button id="preview">Preview</button><button class="primary" id="publish">Publish ↑</button></header>
- <main class="${post ? 'writer' : 'builder'}"><div class="fields"><div class="bar"><input id="title" aria-label="Title" placeholder="${post ? 'Post title' : 'Page title'}" value="${e(doc.title)}"><div id="extras"></div></div>
+ <main class="${post ? 'writer' : 'section-editor'}"><div class="fields"><div class="bar"><input id="title" aria-label="Title" placeholder="${post ? 'Post title' : 'Page title'}" value="${e(doc.title)}"></div>
  <details ${post ? 'open' : ''}><summary>${home ? 'SEO description' : 'URL & description'}</summary><div class="meta">
  ${home ? '' : `<label>/${post ? 'blogs' : 'pages'}/<input id="slug" value="${e(doc.slug)}" placeholder="page-name"></label>`}
  <label>${post ? 'Excerpt' : 'Description'}<input id="summary" value="${e(doc.summary)}"></label>${post ? '<div id="cover"></div>' : ''}</div></details></div><div id="canvas"></div></main>`
@@ -568,7 +386,9 @@ async function edit(doc) {
   }
   let editor
   try {
-    editor = post ? postEditor(doc, changed) : await builder(doc, changed)
+    editor = post
+      ? postEditor(doc, changed)
+      : await sectionEditor(doc, $('#canvas'), changed, library)
   } catch (error) {
     notice(error.message)
     return dashboard()
