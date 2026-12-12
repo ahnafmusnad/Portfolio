@@ -1001,6 +1001,47 @@ export function start(DATA) {
      09 · SCROLL-DRIVEN SECTIONS
      ══════════════════════════════════════════════════════════════════════ */
 
+  /* ── About: words illuminate as the paragraph passes the reading line ── */
+  function aboutWordfade() {
+    const node = $('#aboutText');
+    if (!node) return;
+
+    /* split text nodes only, so the <em> stays intact */
+    const walker = doc.createTreeWalker(node, NodeFilter.SHOW_TEXT, null);
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+
+    texts.forEach(n => {
+      if (!n.nodeValue.trim()) return;
+      const frag = doc.createDocumentFragment();
+      n.nodeValue.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) frag.appendChild(doc.createTextNode(part));
+        else { const s = el('span', 'w'); s.textContent = part; frag.appendChild(s); }
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+
+    const words = $$('.w', node);
+    if (REDUCE) { words.forEach(w => w.classList.add('lit')); return; }
+
+    let top = 0, h = 0;
+    onMeasure(() => { top = absTop(node); h = node.offsetHeight; })();
+
+    let litCount = -1;
+    Loop.add(() => {
+      const start = top - View.h * 0.78;
+      const end = top + h - View.h * 0.34;
+      const p = clamp((Scroll.y - start) / Math.max(1, end - start));
+      const n = Math.round(p * words.length);
+      if (n === litCount) return;
+      /* only touch the words that actually changed state */
+      if (n > litCount) for (let i = Math.max(0, litCount); i < n; i++) words[i]?.classList.add('lit');
+      else for (let i = litCount - 1; i >= n; i--) words[i]?.classList.remove('lit');
+      litCount = n;
+    });
+  }
+
   /* ── Journey: vertical scroll drives horizontal travel ──────────────── */
   function journey() {
     const sect  = $('#journey');
@@ -1817,6 +1858,7 @@ export function start(DATA) {
     toolkit();
     bento();
     contact();
+    aboutWordfade();
     communityLine();
     Art.init();
 
