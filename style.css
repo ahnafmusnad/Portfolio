@@ -260,6 +260,12 @@
     will-change: auto;
   }
 
+  /* ─ scroll-linked word illumination (About) ─ */
+  #aboutText .w {
+    opacity: .13;
+    transition: opacity var(--d-2) linear;
+  }
+  #aboutText .w.lit { opacity: 1; }
 
   /* ─ shared keyframes ─ */
   @keyframes hueflow  { to { background-position: 220% 0; } }
@@ -2119,6 +2125,7 @@
       filter: none !important;
       clip-path: none !important;
     }
+    #aboutText .w { opacity: 1; }
     .grain, .flo, .cur { display: none; }
     .case { position: static; }
   }
