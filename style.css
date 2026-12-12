@@ -1148,14 +1148,14 @@
   .about__photo {
     position: relative;
     width: 100%;
-    max-width: 320px;
-    aspect-ratio: 1;
+    max-width: 340px;
+    /* the photo is a 3:4 portrait — the frame matches it so nothing is cut */
+    aspect-ratio: 3 / 4;
     border-radius: var(--r-lg);
     overflow: hidden;
     margin-bottom: 2rem;
   }
-  /* keep the face in frame if any layout crops the photo */
-  .about__photo img { object-position: 50% 18%; }
+  .about__photo img { object-position: 50% 50%; }
   .about__photo-placeholder {
     display: grid;
     place-items: center;
