@@ -1611,7 +1611,8 @@ export function start(DATA) {
         <div class="modal__sec"><h4>Stack</h4>
           <div class="case__stack">${c.stack.map(s => `<span class="tag">${s}</span>`).join('')}</div>
         </div>
-        ${c.repo ? `<div class="modal__sec"><a class="btn" href="${c.repo}" target="_blank" rel="noopener noreferrer">View Project <span class="ar">↗</span></a></div>` : ''}`;
+        ${c.repo ? `<div class="modal__sec"><a class="btn" href="${c.repo}" target="_blank" rel="noopener noreferrer">View Project <span class="ar">↗</span></a>
+          ${c.source ? `<a class="btn" href="${c.source}" target="_blank" rel="noopener noreferrer">GitHub <span class="ar">↗</span></a>` : ''}</div>` : ''}`;
     }
 
     function open(i) {

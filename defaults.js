@@ -1,4 +1,27 @@
-export default {
+const festival = {
+  year: '2026', client: 'Chittagong College', kind: 'Festival website',
+  title: 'Carnaval da Chittagong College 2026',
+  desc: 'A festival guide built around four rival houses. Students can explore competitions, find registration links and ask the organizing committee questions.',
+  kpis: [['4', 'Houses'], ['2', 'Days'], ['Live', 'Q&A']],
+  stack: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
+  img: 'images/project-collegefest.webp', imgW: 1200, imgH: 675,
+  imgAlt: 'A moonlit mountain castle flanked by house banners in the festival artwork',
+  role: 'Web developer',
+  repo: 'https://carnavaldacc.site/', repoLabel: 'Live site',
+  source: 'https://github.com/ahnafmusnad/collegefest',
+  problem: 'With competitions spread across two days, students need to know where to go and how to enter. Organizers also need to change times and venues without waiting for a developer.',
+  approach: [
+    'Grouped competitions by format and connected each one to its host house, rules and registration link.',
+    'Built the site with React, TypeScript, Vite and Tailwind CSS. The four houses give each club its own identity.',
+    'Used Supabase for content, image storage and a moderated Q&A board.'
+  ],
+  outcome: [
+    'The committee can publish schedule changes from the admin console without rebuilding the site.',
+    'Organizers can answer a question once and pin it for everyone looking for the same information.'
+  ]
+}
+
+const defaults = {
 
     ticker: [
       'Student, Developer & Linux Enthusiast', 'I use Arch, btw', '25+ distros hopped',
@@ -175,7 +198,8 @@ export default {
           'Genuinely my daily driver for music now.',
           'Lighter on system resources than Spotify by a wide margin.'
         ]
-      }
+      },
+      festival,
     ],
 
     stackA: [
@@ -198,3 +222,20 @@ export default {
       ['blogs', 'Blogs'], ['contact', 'Contact']
     ]
   };
+export default defaults
+
+// Older Studio snapshots store the entire project list. Seed the new entry
+// once, then respect edits, reordering and intentional removal on later saves.
+export function homeData(saved, root) {
+  const data = { ...structuredClone(defaults), ...saved }
+  if (!data.projectsVersion) {
+    const exists = data.cases.some(item =>
+      [item.repo, item.source].some(url => url && [festival.repo, festival.source].some(link => link.replace(/\/$/, '') === url.replace(/\/$/, ''))) ||
+      item.title === festival.title)
+    if (!exists) data.cases = [...data.cases, structuredClone(festival)]
+    data.projectsVersion = 1
+    const heading = root.querySelector('#wkH')
+    if (heading?.textContent.trim() === 'Three personal projects') heading.textContent = 'Projects I’ve built'
+  }
+  return data
+}

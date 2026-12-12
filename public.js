@@ -7,7 +7,7 @@ import {
   pathFor,
   replaceHome,
 } from './shared'
-import defaults from './defaults'
+import defaults, { homeData } from './defaults'
 import { start } from './app'
 const $ = (s) => document.querySelector(s)
 const previewId = new URLSearchParams(location.search).get('preview')
@@ -56,7 +56,7 @@ function safeData(value, k) {
     return Object.fromEntries(
       Object.entries(value).map(([key, x]) => [key, safeData(x, key)]),
     )
-  if (k === 'repo' && !/^https?:\/\//i.test(value)) return ''
+  if ((k === 'repo' || k === 'source') && !/^https?:\/\//i.test(value)) return ''
   return typeof value === 'string' ? e(value) : value
 }
 async function home() {
@@ -69,7 +69,7 @@ async function home() {
     style(p)
     if (p.content.html) replaceHome(p.content.html)
   }
-  start(p?.content.data ? safeData(p.content.data) : defaults)
+  start(p ? safeData(homeData(p.content.data, document)) : defaults)
   const posts = await latest
   if ($('#latest'))
     $('#latest').innerHTML = posts

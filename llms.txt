@@ -19,6 +19,9 @@
   - Live Site: https://museumofalmost.onrender.com/
 - **NAAD Vanilla Portfolio**: A zero-dependency personal portfolio built from scratch with raw HTML, CSS, and vanilla JavaScript featuring animated Canvas visuals, a custom SVG skills radar chart, and dark/light themes.
   - Repository: https://github.com/ahnafmusnad/Portfolio
+- **Carnaval da Chittagong College 2026**: A React and TypeScript festival guide with competition listings, a two-day schedule and a Supabase-backed Q&A board.
+  - Live Site: https://carnavaldacc.site/
+  - Repository: https://github.com/ahnafmusnad/collegefest
 
 ## Technical Skills
 - **Web Development**: HTML, CSS, JavaScript (ES6+), React, Vue, Tailwind CSS, Responsive Design
