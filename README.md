@@ -12,8 +12,8 @@ Run `npm ci` and `npm run dev` (Node 22). Open port 4173. The dev command builds
 ## Editing
 
 - **New blog post**: title generates a URL such as `/blogs/learning-python`. Set an excerpt and optional cover. Use the toolbar for prose, links, images, tables and code blocks. Enter a unique lowercase URL with hyphens if the title does not generate one. Changing a published URL breaks old links. The latest three posts appear on `/`.
-- **Homepage → Edit**: double-click text or drag blocks. Use **Animated content** for generated sections (projects, skills, journey, ticker, toolkit and section rail); duplicate and edit an item to add one. The canvas shows static fallbacks for generated sections. Use Preview for the running page. Keep the original interactive elements and IDs intact for the animations and contact form. Unpublish the homepage to restore the original template.
-- **New page**: publish at `/pages/your-slug` and add a link to the homepage with the builder. Pages are not added to navigation automatically.
+- **Homepage → Edit**: choose a section, edit its text and links, or use Add, Remove and the arrows to manage cards. Choose an image from Media or upload one. Generated content such as projects and education is edited in the same section. Preview the result before publishing. Existing saved layouts are retained. Unpublish the homepage to restore the original template.
+- **New page**: edit the heading, introduction and optional cards with images and links. Publish at `/pages/your-slug`. Add a link under Navigation and Mobile menu if desired.
 - **Save draft** and autosave affect only the draft. **Publish** makes a snapshot live. History restores a previous publication into the draft. Unpublish before deleting. Edit in one tab at a time. Uploads (including draft images) have public URLs immediately. Never upload sensitive files. Deleting a file breaks references to it, including in history.
 
 `npm test` checks SQL permissions and revision creation in local PostgreSQL (PGlite) with mock Auth and Storage schemas. It does not connect to Supabase or test email delivery.

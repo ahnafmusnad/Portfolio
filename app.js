@@ -1580,7 +1580,7 @@ export function start(DATA) {
             </div>
           </div>
           <div class="case__art">
-            <img src="${c.img}" alt="${c.imgAlt || c.title}" width="${c.imgW || 1200}" height="${c.imgH || 675}" loading="lazy" decoding="async">
+            ${c.img ? `<img src="${c.img}" alt="${c.imgAlt || c.title}" width="${c.imgW || 1200}" height="${c.imgH || 675}" loading="lazy" decoding="async">` : ''}
             <span class="case__shine" aria-hidden="true"></span>
             <span class="case__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
           </div>`;

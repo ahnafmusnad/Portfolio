@@ -8,9 +8,6 @@
   --fg: #f7f7ff;
   --glass-2: #202230;
   --f-display: system-ui;
-  --gjs-primary-color: #171825;
-  --gjs-quaternary-color: #b6a5ff;
-  --gjs-secondary-color: #edeaff;
 }
 * {
   box-sizing: border-box;
@@ -174,7 +171,6 @@ header,
 .bar,
 .row,
 .meta,
-#extras,
 #cover,
 .tools {
   display: flex;
@@ -282,27 +278,6 @@ details button {
   height: 0;
   pointer-events: none;
 }
-#studio:has(.builder) {
-  display: flex;
-  flex-direction: column;
-  height: 100dvh;
-}
-.builder {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-.builder .fields {
-  padding: 8px 3%;
-}
-.builder #title {
-  font-size: 20px;
-}
-.builder #canvas {
-  flex: 1;
-  min-height: 0;
-}
 dialog {
   color: inherit;
   background: var(--panel);
@@ -392,4 +367,210 @@ iframe {
   border-color: #a690ff;
   background: #382c68;
   color: #efeaff;
+}
+#studio:has(.section-editor) > header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.section-editor {
+  width: min(94%, 1080px);
+  margin: 32px auto 90px;
+}
+.section-editor .fields {
+  margin-bottom: 20px;
+}
+.section-editor #title {
+  font-size: clamp(20px, 3vw, 28px);
+}
+.section-editor #canvas {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  align-items: start;
+  gap: 26px;
+}
+.section-list {
+  position: sticky;
+  top: 94px;
+  overflow: auto;
+  max-height: calc(100dvh - 104px);
+  scrollbar-width: thin;
+  display: grid;
+  gap: 3px;
+}
+.section-list small {
+  font-size: 11px;
+  margin: 10px 12px;
+}
+.section-list button {
+  text-align: left;
+  background: none;
+  border-color: transparent;
+  color: var(--muted);
+  padding: 8px 12px;
+}
+.section-list button:hover {
+  background: #171926;
+  color: white;
+}
+.section-list button[aria-current='true'] {
+  background: #282140;
+  color: #d4c8ff;
+  border-color: #463575;
+}
+.section-list select {
+  display: none;
+}
+.section-panel {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(14px, 3vw, 32px);
+  background: #10111a;
+  min-width: 0;
+}
+.section-panel h2 {
+  margin: 0 0 24px;
+  font-size: 26px;
+}
+.section-panel label {
+  font-size: 14px;
+  color: #bcbfd4;
+  font-weight: 500;
+}
+.section-panel :is(input, textarea) {
+  color: var(--fg);
+  background: #0b0c13;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+.section-panel textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+.card-list {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 16px;
+}
+.card-list h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.card-list .bar {
+  margin-bottom: 14px;
+}
+.card-list .bar button,
+.photo-field button:first-child {
+  background: #282140;
+  border-color: #524185;
+  color: #d7caff;
+}
+.card-list details {
+  margin: 8px 0;
+  border: 1px solid var(--line);
+  background: #171824;
+  border-radius: 10px;
+  scroll-margin: 105px;
+}
+.card-list details[open] {
+  border-color: #514182;
+}
+.card-list summary {
+  padding: 12px;
+  color: var(--fg);
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-list summary:before {
+  content: '›';
+  color: #b4a1ff;
+  font-size: 20px;
+}
+.card-list details[open] summary:before {
+  transform: rotate(90deg);
+}
+.card-list summary span:first-child {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.item-actions {
+  display: flex;
+  gap: 4px;
+}
+.item-actions button {
+  padding: 5px 9px;
+  color: #c8c9db;
+}
+.card-fields {
+  padding: 16px;
+  border-top: 1px solid var(--line);
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.photo-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin: 8px 0 18px;
+}
+.photo-field img {
+  width: 150px;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.photo-field > div {
+  flex: 1;
+  min-width: min(220px, 100%);
+}
+.photo-field button {
+  margin: 0 6px 8px 0;
+}
+@media (max-width: 760px) {
+  .section-editor #canvas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .section-list {
+    position: static;
+    display: block;
+  }
+  .section-list button {
+    display: none;
+  }
+  .section-list select {
+    display: block;
+    font: inherit;
+    color: white;
+    background: #1e1d31;
+    border: 1px solid #514182;
+    border-radius: 10px;
+    width: 100%;
+    padding: 12px;
+  }
+  .section-panel input,
+  .section-panel textarea {
+    font-size: 16px;
+  }
+  .item-actions button {
+    padding: 5px 7px;
+  }
+  .section-editor {
+    margin-top: 15px;
+  }
+  .card-fields {
+    padding: 10px;
+  }
+}
+.section-editor #canvas {
+  scroll-margin-top: 110px;
 }
