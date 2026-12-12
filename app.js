@@ -941,9 +941,9 @@ export function start(DATA) {
           try { localStorage.setItem(KEY, name); } catch (e) {}
         }
 
-        // Switch about photo based on theme
+        // Legacy silhouette pairs swap with the theme; the real photo does not.
         const aboutPhoto = $('.about__photo img');
-        if (aboutPhoto && aboutPhoto.getAttribute('src')?.startsWith('images/ahnaf-abrar-musnad-')) {
+        if (aboutPhoto && /ahnaf-abrar-musnad-(dark|light)\.webp$/.test(aboutPhoto.getAttribute('src') || '')) {
           aboutPhoto.src = name === 'solar'
             ? 'images/ahnaf-abrar-musnad-light.webp'
             : 'images/ahnaf-abrar-musnad-dark.webp';

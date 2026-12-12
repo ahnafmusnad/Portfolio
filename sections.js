@@ -1,5 +1,5 @@
 import defaults, { homeData } from './defaults'
-import { cleanPage, removeLegacyPalette, restoreProfile } from './shared'
+import { cleanPage, refreshPortrait, removeLegacyPalette, restoreProfile } from './shared'
 
 const titles = {
   hero: 'Introduction',
@@ -137,6 +137,7 @@ export async function sectionEditor(doc, root, changed, library) {
     else restoreProfile(fragment, original.content.querySelector('#about'))
   }
   if (home) removeLegacyPalette(fragment)
+  refreshPortrait(fragment)
   const data = home ? homeData(doc.content.data, fragment) : undefined
   const sections = home
     ? [
