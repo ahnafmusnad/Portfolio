@@ -1,4 +1,4 @@
-import defaults from './defaults'
+import defaults, { homeData } from './defaults'
 import { cleanPage, removeLegacyPalette } from './shared'
 
 const titles = {
@@ -56,6 +56,7 @@ const labels = {
   pct: 'Proficiency (%)',
   imgAlt: 'Image description',
   repo: 'Project URL',
+  source: 'Source code URL',
   repoLabel: 'Link text',
   desc: 'Description',
   sub: 'Subtitle',
@@ -117,9 +118,6 @@ function nameOf(k) {
 // in Studio. Older saved layouts and styles survive a text-only edit.
 export async function sectionEditor(doc, root, changed, library) {
   const home = doc.kind === 'home'
-  const data = home
-    ? { ...structuredClone(defaults), ...doc.content.data }
-    : undefined
   const template = document.createElement('template')
   let html = doc.content.html
   if (home && !html) {
@@ -137,6 +135,7 @@ export async function sectionEditor(doc, root, changed, library) {
   )
   const fragment = template.content
   if (home) removeLegacyPalette(fragment)
+  const data = home ? homeData(doc.content.data, fragment) : undefined
   const sections = home
     ? [
         ...fragment.querySelectorAll(
@@ -348,7 +347,6 @@ export async function sectionEditor(doc, root, changed, library) {
       commit(items)
       // Avoid a stale count after adding/removing cards. Never rewrite custom copy.
       const stock = {
-        project: ['wkH', 3, 'Three personal projects', 'Personal projects'],
         step: ['pcH', 5, 'Five moves, repeated', 'How I work'],
         principle: ['prH', 4, "Four rules I don't break", "Rules I don't break"],
       }[unit]
