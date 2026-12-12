@@ -1,5 +1,5 @@
 import defaults, { homeData } from './defaults'
-import { cleanPage, removeLegacyPalette } from './shared'
+import { cleanPage, removeLegacyPalette, restoreProfile } from './shared'
 
 const titles = {
   hero: 'Introduction',
@@ -119,21 +119,23 @@ function nameOf(k) {
 export async function sectionEditor(doc, root, changed, library) {
   const home = doc.kind === 'home'
   const template = document.createElement('template')
-  let html = doc.content.html
-  if (home && !html) {
+  const html = doc.content.html
+  template.innerHTML = cleanPage(
+    html || (home ? '' : '<section class="prose"><h1>New page</h1><p>Write your introduction here.</p></section>'),
+  )
+  const fragment = template.content
+  if (home && !fragment.querySelector('#about[data-profile-version]')) {
     const response = await fetch('/')
     const text = await response.text(),
       start = text.indexOf('<header class="nav"'),
       end = text.indexOf('</footer>')
     if (!response.ok || start < 0 || end < start)
       throw Error('Could not load the homepage template.')
-    html = text.slice(start, end + 9)
+    const original = document.createElement('template')
+    original.innerHTML = cleanPage(text.slice(start, end + 9))
+    if (!html) fragment.append(original.content)
+    else restoreProfile(fragment, original.content.querySelector('#about'))
   }
-  template.innerHTML = cleanPage(
-    html ||
-      '<section class="prose"><h1>New page</h1><p>Write your introduction here.</p></section>',
-  )
-  const fragment = template.content
   if (home) removeLegacyPalette(fragment)
   const data = home ? homeData(doc.content.data, fragment) : undefined
   const sections = home

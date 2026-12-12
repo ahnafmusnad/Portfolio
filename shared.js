@@ -46,16 +46,34 @@ export const cleanPost = (html) =>
 export function removeLegacyPalette(root) {
   root.querySelectorAll('#nav .swatches, #menu .swatches').forEach(node => node.remove())
 }
+// Pre-restoration snapshots can lack the entire profile column. Use the
+// bundled About layout once, carrying over the editable neighboring blocks.
+// The marker survives Studio saves, so later profile edits take precedence.
+export function restoreProfile(root, original) {
+  const saved = root.querySelector('#about')
+  if (saved?.hasAttribute('data-profile-version') || !original) return
+  const restored = original.cloneNode(true)
+  if (saved) {
+    for (const selector of ['.sect-head', '.tagrow', '.about__aside']) {
+      const block = saved.querySelector(selector)
+      if (block) restored.querySelector(selector).replaceWith(block)
+    }
+    saved.replaceWith(restored)
+  } else {
+    const main = root.querySelector('main')
+    if (main) main.insertBefore(restored, main.querySelector(':scope > #principles') || null)
+  }
+}
+
 export function replaceHome(html) {
   const nav = document.querySelector('#nav'),
     footer = document.querySelector('footer')
   const range = document.createRange()
   range.setStartBefore(nav)
   range.setEndAfter(footer)
-  range.deleteContents()
   const fragment = range.createContextualFragment(cleanPage(html))
   removeLegacyPalette(fragment)
-  // Earlier Studio snapshots hide the portrait until a scroll reveal fires.
-  fragment.querySelector('.about__photo')?.removeAttribute('data-reveal')
+  restoreProfile(fragment, document.querySelector('#about'))
+  range.deleteContents()
   range.insertNode(fragment)
 }
