@@ -178,8 +178,7 @@
     display: grid;
     place-items: center;
   }
-  .nav__cta,
-  .nav__act .swatches {
+  .nav__cta {
     display: none;
   }
   .menu {

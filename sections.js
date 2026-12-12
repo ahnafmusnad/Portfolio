@@ -1,5 +1,5 @@
 import defaults from './defaults'
-import { cleanPage } from './shared'
+import { cleanPage, removeLegacyPalette } from './shared'
 
 const titles = {
   hero: 'Introduction',
@@ -92,7 +92,6 @@ const ignore = [
   '#themeBtn',
   '#menu > a i',
   'kbd',
-  '.menu__foot .swatches',
   '[data-extra-cards]',
 ].join(',')
 // Keep cleared inline text editable after HTML serialization and reload.
@@ -137,6 +136,7 @@ export async function sectionEditor(doc, root, changed, library) {
       '<section class="prose"><h1>New page</h1><p>Write your introduction here.</p></section>',
   )
   const fragment = template.content
+  if (home) removeLegacyPalette(fragment)
   const sections = home
     ? [
         ...fragment.querySelectorAll(

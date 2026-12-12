@@ -42,6 +42,10 @@ export const cleanPost = (html) =>
       'start',
     ],
   })
+// Older Studio snapshots include the retired accent controls in both menus.
+export function removeLegacyPalette(root) {
+  root.querySelectorAll('#nav .swatches, #menu .swatches').forEach(node => node.remove())
+}
 export function replaceHome(html) {
   const nav = document.querySelector('#nav'),
     footer = document.querySelector('footer')
@@ -49,5 +53,7 @@ export function replaceHome(html) {
   range.setStartBefore(nav)
   range.setEndAfter(footer)
   range.deleteContents()
-  range.insertNode(range.createContextualFragment(cleanPage(html)))
+  const fragment = range.createContextualFragment(cleanPage(html))
+  removeLegacyPalette(fragment)
+  range.insertNode(fragment)
 }
