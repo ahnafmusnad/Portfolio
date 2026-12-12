@@ -850,14 +850,17 @@ export function start(DATA) {
     /* ── theme ───────────────────────────────────────────────────────── */
     function theme() {
       const btn = $('#themeBtn'), ico = $('#themeIco'), meta = $('meta[name="theme-color"]');
-      const KEY = 'av-theme';
+      // The old key also stored automatic OS preferences, not just visitor choices.
+      const KEY = 'av-theme-choice';
 
-      const apply = (name, announce) => {
+      const apply = (name, userInitiated) => {
         html.setAttribute('data-theme', name);
         btn?.setAttribute('aria-label', name === 'solar' ? 'Switch to dark mode' : 'Switch to light mode');
         if (ico) ico.textContent = name === 'solar' ? '☀' : '☾';
         if (meta) meta.setAttribute('content', name === 'solar' ? '#F2EFE8' : '#05060B');
-        try { localStorage.setItem(KEY, name); } catch (e) {}
+        if (userInitiated) {
+          try { localStorage.setItem(KEY, name); } catch (e) {}
+        }
 
         // Switch about photo based on theme
         const aboutPhoto = $('.about__photo img');
@@ -868,12 +871,12 @@ export function start(DATA) {
         }
 
         Backdrop.retheme();
-        if (announce) toast(name === 'solar' ? 'Solar — light theme' : 'Midnight — dark theme');
+        if (userInitiated) toast(name === 'solar' ? 'Solar — light theme' : 'Midnight — dark theme');
       };
 
       let saved = null;
       try { saved = localStorage.getItem(KEY); } catch (e) {}
-      apply(saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'solar' : 'midnight'), false);
+      apply(saved === 'solar' ? 'solar' : 'midnight', false);
 
       const toggle = () =>
         apply(html.getAttribute('data-theme') === 'solar' ? 'midnight' : 'solar', true);
