@@ -1154,6 +1154,8 @@
     overflow: hidden;
     margin-bottom: 2rem;
   }
+  /* keep the face in frame if any layout crops the photo */
+  .about__photo img { object-position: 50% 18%; }
   .about__photo-placeholder {
     display: grid;
     place-items: center;
