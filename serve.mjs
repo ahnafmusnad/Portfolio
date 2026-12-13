@@ -1,6 +1,8 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { extname } from 'node:path'
+import { isWebView } from './browser-handoff.mjs'
+
 const types = {
   html: 'text/html',
   css: 'text/css',
@@ -13,7 +15,10 @@ const types = {
 }
 createServer(async (req, res) => {
   let path = new URL(req.url, 'http://local').pathname
-  if (path === '/') path = '/index.html'
+  if (/^\/(?:index(?:\.html)?|blogs\.html|(?:blogs|pages)(?:\/.*)?)?$/.test(path) &&
+      isWebView(req.headers['user-agent'])) path = '/unsupported.html'
+  else if (path === '/' || path === '/index') path = '/index.html'
+  else if (path === '/unsupported') path = '/unsupported.html'
   else if (path === '/admin') path = '/admin.html'
   else if (/^\/(blogs|pages)(\/[^/]+)?$/.test(path)) path = '/blogs.html'
   try {

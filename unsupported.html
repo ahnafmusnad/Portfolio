@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#080912">
+  <title>Browser not supported — Ahnaf Abrar Musnad</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100svh;
+      display: flex; padding: 28px 22px;
+      background: #080912 radial-gradient(ellipse at top, #1c183c, transparent 70%);
+      color: #f4f4ff; font: 16px/1.55 system-ui, sans-serif;
+    }
+    main { width: 100%; max-width: 380px; margin: auto; text-align: center; }
+    svg { width: 68px; height: 68px; color: #ac9aff; }
+    h1 { margin: 20px 0 14px; font-size: 34px; line-height: 1.1; letter-spacing: -1px; }
+    p { margin: 0 0 28px; color: #b7bad1; }
+    button, a, input {
+      display: block; width: 100%; padding: 14px; margin-top: 12px;
+      font: inherit; font-weight: 600; border-radius: 14px;
+      background: #191a2a; border: 1px solid #39394d; color: inherit;
+      text-decoration: none; cursor: pointer;
+    }
+    a, button:first-child { background: #6845e6; border-color: #8d74ff; }
+    input { font-weight: 400; cursor: text; }
+    [hidden] { display: none; }
+    #status { margin: 12px 0 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="10" width="54" height="44" rx="8"/>
+      <path d="M5 22h54M14 16h1m6 0h1M25 45l14-14m-12 0h12v12"/>
+    </svg>
+    <h1>Browser not supported</h1>
+    <p>This in-app browser can’t display my portfolio reliably. Copy the link and paste it into Safari, Chrome, Firefox, or your preferred browser.</p>
+    <div id="actions">
+      <button id="copy" type="button">Copy link</button>
+    </div>
+    <input id="url" aria-label="Portfolio link" readonly hidden>
+    <p id="status" role="status"></p>
+  </main>
+  <script>
+    const copy = document.getElementById('copy')
+    const field = document.getElementById('url')
+    const message = document.getElementById('status')
+    copy.onclick = async function () {
+      try {
+        await navigator.clipboard.writeText(location.href)
+        message.textContent = 'Link copied!'
+      } catch (_) {
+        // Some apps block clipboard access and even native prompt dialogs.
+        field.value = location.href
+        field.hidden = false
+        field.focus()
+        field.select()
+        message.textContent = 'Press and hold the link, then choose Copy.'
+      }
+    }
+
+    // Only Android supports a generic browser intent. Do not force a package.
+    if (/Android/i.test(navigator.userAgent)) {
+      const openLink = document.createElement('a')
+      const target = location.href.slice(location.protocol.length).replace(/#Intent;/g, '%23Intent;')
+      openLink.href = 'intent:' + target + '#Intent;scheme=' + location.protocol.slice(0, -1) +
+        ';action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end'
+      openLink.textContent = 'Open in browser ↗'
+      copy.before(openLink)
+      // Render the fallback first. Canceling or returning never triggers a retry.
+      try {
+        if (!sessionStorage.getItem('browser-offered')) {
+          sessionStorage.setItem('browser-offered', '1')
+          openLink.click()
+        }
+      } catch (_) { /* Storage disabled: leave the manual options available. */ }
+    }
+  </script>
+</body>
+</html>
