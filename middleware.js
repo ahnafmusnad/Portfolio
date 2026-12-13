@@ -1,4 +1,4 @@
-import { next, rewrite } from '@vercel/functions'
+import { next, rewrite } from '@vercel/functions/middleware'
 import { isWebView } from './browser-handoff.mjs'
 
 // Rewrite before serving any portfolio HTML. Keep the requested URL in the
